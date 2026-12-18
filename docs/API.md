@@ -275,7 +275,7 @@ Response `200`:
   {
     "productID": 2,
     "productName": "Keripik Kentang 68g",
-    "price": 12500.0,
+    "price": 12500.00,
     "stock": 40,
     "categoryID": 2,
     "description": "Rasa original",
@@ -294,7 +294,7 @@ Response `200`:
 {
   "productID": 1,
   "productName": "Teh Botol 350ml",
-  "price": 5000.0,
+  "price": 5000.00,
   "stock": 120,
   "categoryID": 1,
   "description": "Teh melati dalam botol",
@@ -583,7 +583,7 @@ Response `200`:
   {
     "saleID": 1,
     "saleDate": "2025-06-13T10:30:00",
-    "totalAmount": 36000.0,
+    "totalAmount": 36000.00,
     "customerId": 1,
     "customer": null
   }
@@ -600,7 +600,7 @@ Response `200`:
 {
   "saleID": 1,
   "saleDate": "2025-06-13T10:30:00",
-  "totalAmount": 36000.0,
+  "totalAmount": 36000.00,
   "customerId": 1,
   "customer": {
     "customerID": 1,
@@ -656,7 +656,7 @@ Response `200`:
   {
     "saleID": 1,
     "saleDate": "2025-06-13T10:30:00",
-    "totalAmount": 41500.0,
+    "totalAmount": 41500.00,
     "customerId": 1,
     "customer": {
       "customerID": 1,
@@ -671,11 +671,11 @@ Response `200`:
         "saleID": 1,
         "productID": 1,
         "quantity": 3,
-        "price": 5500.0,
+        "price": 5500.00,
         "product": {
           "productID": 1,
           "productName": "Teh Botol 350ml",
-          "price": 5500.0,
+          "price": 5500.00,
           "stock": 110,
           "categoryID": 1,
           "description": "Teh melati dalam botol",
@@ -690,11 +690,11 @@ Response `200`:
         "saleID": 1,
         "productID": 2,
         "quantity": 2,
-        "price": 12500.0,
+        "price": 12500.00,
         "product": {
           "productID": 2,
           "productName": "Keripik Kentang 68g",
-          "price": 12500.0,
+          "price": 12500.00,
           "stock": 40,
           "categoryID": 2,
           "description": "Rasa original",
@@ -719,7 +719,7 @@ Response `200`:
 {
   "saleID": 1,
   "saleDate": "2025-06-13T10:30:00",
-  "totalAmount": 41500.0,
+  "totalAmount": 41500.00,
   "customerId": 1,
   "customer": {
     "customerID": 1,
@@ -734,11 +734,11 @@ Response `200`:
       "saleID": 1,
       "productID": 1,
       "quantity": 3,
-      "price": 5500.0,
+      "price": 5500.00,
       "product": {
         "productID": 1,
         "productName": "Teh Botol 350ml",
-        "price": 5500.0,
+        "price": 5500.00,
         "stock": 110,
         "categoryID": 1,
         "description": "Teh melati dalam botol",
@@ -753,11 +753,11 @@ Response `200`:
       "saleID": 1,
       "productID": 2,
       "quantity": 2,
-      "price": 12500.0,
+      "price": 12500.00,
       "product": {
         "productID": 2,
         "productName": "Keripik Kentang 68g",
-        "price": 12500.0,
+        "price": 12500.00,
         "stock": 40,
         "categoryID": 2,
         "description": "Rasa original",
@@ -821,19 +821,19 @@ Response `200`:
     "sale": {
       "saleID": 1,
       "saleDate": "2025-06-13T10:30:00",
-      "totalAmount": 36000.0,
+      "totalAmount": 36000.00,
       "customerId": 1
     },
     "product": {
       "productID": 2,
       "productName": "Keripik Kentang 68g",
-      "price": 12500.0,
+      "price": 12500.00,
       "stock": 40,
       "categoryID": 2,
       "description": "Rasa original",
       "category": null
     },
-    "price": 12500.0,
+    "price": 12500.00,
     "quantity": 2
   }
 ]
@@ -851,19 +851,19 @@ Response `200`:
   "sale": {
     "saleID": 1,
     "saleDate": "2025-06-13T10:30:00",
-    "totalAmount": 36000.0,
+    "totalAmount": 36000.00,
     "customerId": 1
   },
   "product": {
     "productID": 1,
     "productName": "Teh Botol 350ml",
-    "price": 5500.0,
+    "price": 5500.00,
     "stock": 110,
     "categoryID": 1,
     "description": "Teh melati dalam botol",
     "category": null
   },
-  "price": 5500.0,
+  "price": 5500.00,
   "quantity": 2
 }
 ```
@@ -892,13 +892,13 @@ Response `200`:
   "sale": {
     "saleID": 1,
     "saleDate": "2025-06-13T10:30:00",
-    "totalAmount": 36000.0,
+    "totalAmount": 36000.00,
     "customerId": 1
   },
   "product": {
     "productID": 1,
     "productName": "Teh Botol 350ml",
-    "price": 5500.0,
+    "price": 5500.00,
     "stock": 110,
     "categoryID": 1,
     "description": "Teh melati dalam botol",

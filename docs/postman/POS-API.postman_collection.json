@@ -225,7 +225,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6Imthc2lyMDEiLCJuYmYiOjE3OTc2MDQ4MTAsImV4cCI6MTc5NzYwODQxMCwiaWF0IjoxNzk3NjA0ODEwfQ.nBQU0i5PPlzwXIXDUIxRUh4uBGsAaRxMJ-PLRKcDQTQ\"\n}"
+              "body": "{\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6Imthc2lyMDEiLCJuYmYiOjE3OTc2MDgwNTAsImV4cCI6MTc5NzYxMTY1MCwiaWF0IjoxNzk3NjA4MDUwfQ.Pt3YVlcMxBZrN9xgdn1JjBAxw-QV15Ye0iUK1CY6MAs\"\n}"
             }
           ],
           "event": [
