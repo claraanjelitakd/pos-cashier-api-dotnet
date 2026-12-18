@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="..\build\UAS_POS_CLARA.props" />
-</Project>
