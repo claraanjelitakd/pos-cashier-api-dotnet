@@ -406,7 +406,6 @@ Location: /api/v1/register/kasir01
 
 {
   "username": "kasir01",
-  "password": "ZeoXjB78sq1osyNePNI0KsyCtdOX+RyOtysEQmJRg2U=",
   "email": "kasir01@example.com"
 }
 ```
@@ -425,7 +424,6 @@ Content-Type: application/json; charset=utf-8
 
 {
   "username": "kasir01",
-  "password": "ZeoXjB78sq1osyNePNI0KsyCtdOX+RyOtysEQmJRg2U=",
   "email": "kasir01@example.com"
 }
 ```
@@ -451,7 +449,6 @@ Content-Type: application/json; charset=utf-8
 
 {
   "username": "kasir01",
-  "password": "CzvDM/2l1JvOTXcatueqDr/VZJVJ99bzrQL+bYasIko=",
   "email": "kasir01@example.com"
 }
 ```
@@ -898,11 +895,12 @@ npx newman run docs/postman/POS-API.postman_collection.json
 - Implemented `ProductEF.GetProductById`, so `GET`, `PUT` and `DELETE /product/{id}` work.
 - `PUT /saleitem` now returns the updated sale item instead of failing on a wrong DTO mapping.
 - A missing id now answers `404` with a message instead of `500`.
+- User endpoints (`register`, `GET/PUT /user`) return only username and email. Password hashes never leave the API.
 - The JWT signing key is no longer committed: it is read from `Jwt__Key` (or `appsettings.Development.json` for local development), and the app refuses to start without one.
 
 ## Next steps
 
-- Switch password hashing to a salted algorithm (BCrypt or ASP.NET Core Identity's hasher) and stop returning password hashes from `GET /user`.
+- Switch password hashing to a salted algorithm (BCrypt or ASP.NET Core Identity's hasher).
 - Add Swagger UI or Scalar for interactive docs.
 - Add unit tests for the repositories.
 

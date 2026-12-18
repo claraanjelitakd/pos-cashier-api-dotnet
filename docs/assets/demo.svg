@@ -51,9 +51,8 @@
 <text class="mono" x="422" y="206"><tspan fill="#6B4BA1">Location</tspan><tspan fill="#5B4A6B">: /api/v1/register/kasir01</tspan></text>
 <text class="mono" x="422" y="232"><tspan fill="#8A7A99">{</tspan></text>
 <text class="mono" x="422" y="248">  <tspan fill="#6B4BA1">&quot;username&quot;</tspan>: <tspan fill="#B4235C">&quot;kasir01&quot;</tspan><tspan fill="#8A7A99">,</tspan></text>
-<text class="mono" x="422" y="264">  <tspan fill="#6B4BA1">&quot;password&quot;</tspan>: <tspan fill="#B4235C">&quot;ZeoXjB78sq1osyNePNI0KsyCtdOX+RyOtysEQmJRg2U=&quot;</tspan><tspan fill="#8A7A99">,</tspan></text>
-<text class="mono" x="422" y="280">  <tspan fill="#6B4BA1">&quot;email&quot;</tspan>: <tspan fill="#B4235C">&quot;kasir01@example.com&quot;</tspan></text>
-<text class="mono" x="422" y="296"><tspan fill="#8A7A99">}</tspan></text>
+<text class="mono" x="422" y="264">  <tspan fill="#6B4BA1">&quot;email&quot;</tspan>: <tspan fill="#B4235C">&quot;kasir01@example.com&quot;</tspan></text>
+<text class="mono" x="422" y="280"><tspan fill="#8A7A99">}</tspan></text>
 </g>
 <g class="s1">
 <rect x="20" y="98" width="960" height="34" rx="8" fill="#FFFFFF" stroke="#F2C9D9"/>
@@ -83,7 +82,7 @@
 <text class="ui" x="936.0" y="167" text-anchor="middle" fill="#2E7D5B" font-weight="700" font-size="11.5">200 OK</text>
 <text class="mono" x="422" y="190"><tspan fill="#6B4BA1">Content-Type</tspan><tspan fill="#5B4A6B">: application/json; charset=utf-8</tspan></text>
 <text class="mono" x="422" y="216"><tspan fill="#8A7A99">{</tspan></text>
-<text class="mono" x="422" y="232">  <tspan fill="#6B4BA1">&quot;token&quot;</tspan>: <tspan fill="#B4235C">&quot;eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9…iUK1CY6MAs&quot;</tspan></text>
+<text class="mono" x="422" y="232">  <tspan fill="#6B4BA1">&quot;token&quot;</tspan>: <tspan fill="#B4235C">&quot;eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9…dlN6h99Ff0&quot;</tspan></text>
 <text class="mono" x="422" y="248"><tspan fill="#8A7A99">}</tspan></text>
 </g>
 <g class="s2">

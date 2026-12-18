@@ -53,7 +53,6 @@ Response `201`:
 ```json
 {
   "username": "kasir01",
-  "password": "ZeoXjB78sq1osyNePNI0KsyCtdOX+RyOtysEQmJRg2U=",
   "email": "kasir01@example.com"
 }
 ```
@@ -99,7 +98,6 @@ Response `200`:
 [
   {
     "username": "kasir01",
-    "password": "ZeoXjB78sq1osyNePNI0KsyCtdOX+RyOtysEQmJRg2U=",
     "email": "kasir01@example.com"
   }
 ]
@@ -114,7 +112,6 @@ Response `200`:
 ```json
 {
   "username": "kasir01",
-  "password": "ZeoXjB78sq1osyNePNI0KsyCtdOX+RyOtysEQmJRg2U=",
   "email": "kasir01@example.com"
 }
 ```
@@ -138,7 +135,6 @@ Response `200`:
 ```json
 {
   "username": "kasir01",
-  "password": "CzvDM/2l1JvOTXcatueqDr/VZJVJ99bzrQL+bYasIko=",
   "email": "kasir01@example.com"
 }
 ```

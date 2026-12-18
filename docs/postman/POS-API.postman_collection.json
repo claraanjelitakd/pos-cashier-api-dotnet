@@ -131,7 +131,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"username\": \"kasir01\",\n  \"password\": \"ZeoXjB78sq1osyNePNI0KsyCtdOX+RyOtysEQmJRg2U=\",\n  \"email\": \"kasir01@example.com\"\n}"
+              "body": "{\n  \"username\": \"kasir01\",\n  \"email\": \"kasir01@example.com\"\n}"
             }
           ],
           "event": [
@@ -225,7 +225,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6Imthc2lyMDEiLCJuYmYiOjE3OTc2MDgwNTAsImV4cCI6MTc5NzYxMTY1MCwiaWF0IjoxNzk3NjA4MDUwfQ.Pt3YVlcMxBZrN9xgdn1JjBAxw-QV15Ye0iUK1CY6MAs\"\n}"
+              "body": "{\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6Imthc2lyMDEiLCJuYmYiOjE3OTc2MDkzMDIsImV4cCI6MTc5NzYxMjkwMiwiaWF0IjoxNzk3NjA5MzAyfQ.-HEGAEIOdIp3yi0mXES_Pt0OMwrCWCa4bdlN6h99Ff0\"\n}"
             }
           ],
           "event": [
@@ -376,7 +376,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "[\n  {\n    \"username\": \"kasir01\",\n    \"password\": \"ZeoXjB78sq1osyNePNI0KsyCtdOX+RyOtysEQmJRg2U=\",\n    \"email\": \"kasir01@example.com\"\n  }\n]"
+              "body": "[\n  {\n    \"username\": \"kasir01\",\n    \"email\": \"kasir01@example.com\"\n  }\n]"
             }
           ],
           "event": [
@@ -448,7 +448,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"username\": \"kasir01\",\n  \"password\": \"ZeoXjB78sq1osyNePNI0KsyCtdOX+RyOtysEQmJRg2U=\",\n  \"email\": \"kasir01@example.com\"\n}"
+              "body": "{\n  \"username\": \"kasir01\",\n  \"email\": \"kasir01@example.com\"\n}"
             }
           ],
           "event": [
@@ -536,7 +536,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"username\": \"kasir01\",\n  \"password\": \"CzvDM/2l1JvOTXcatueqDr/VZJVJ99bzrQL+bYasIko=\",\n  \"email\": \"kasir01@example.com\"\n}"
+              "body": "{\n  \"username\": \"kasir01\",\n  \"email\": \"kasir01@example.com\"\n}"
             }
           ],
           "event": [
