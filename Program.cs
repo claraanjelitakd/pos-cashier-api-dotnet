@@ -24,6 +24,13 @@ builder.Services.AddScoped<ICustomer, CustomerEF>();
 builder.Services.AddScoped<ISale, SaleEF>();
 builder.Services.AddScoped<ISaleItem, SaleItemEF>();
 builder.Services.AddScoped<IEmployee, EmployeeEF>();
+// The JWT signing key comes from configuration: appsettings.Development.json for local
+// development, or the Jwt__Key environment variable / user secrets everywhere else.
+var jwtKey = builder.Configuration["Jwt:Key"];
+if (string.IsNullOrWhiteSpace(jwtKey) || jwtKey.Length < 32)
+{
+    throw new InvalidOperationException("Jwt:Key is missing or shorter than 32 characters. Set it with the Jwt__Key environment variable.");
+}
 builder.Services.AddAuthentication(options =>
 {
     options.DefaultAuthenticateScheme = JwtBearerDefaults.AuthenticationScheme;
@@ -35,7 +42,7 @@ builder.Services.AddAuthentication(options =>
     {
         ValidateIssuerSigningKey = true,
         IssuerSigningKey = new SymmetricSecurityKey(
-            Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"])
+            Encoding.UTF8.GetBytes(jwtKey)
         ),
         ValidateIssuer = false,
         ValidateAudience = false,
@@ -57,6 +64,19 @@ if (app.Environment.IsDevelopment())
     app.MapOpenApi();
 }
 
+// Return 404 instead of 500 when a record is not found in endpoints without their own try/catch (e.g. PUT)
+app.UseExceptionHandler(errorApp => errorApp.Run(async context =>
+{
+    var error = context.Features.Get<Microsoft.AspNetCore.Diagnostics.IExceptionHandlerFeature>()?.Error;
+    if (error is KeyNotFoundException)
+    {
+        context.Response.StatusCode = StatusCodes.Status404NotFound;
+        await context.Response.WriteAsJsonAsync(new { message = error.Message });
+        return;
+    }
+    context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+    await context.Response.WriteAsJsonAsync(new { message = "An unexpected error occurred." });
+}));
 app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
@@ -84,6 +104,10 @@ app.MapGet("api/v1/category/{id}", (int id, ICategory categoryData, IMapper mapp
         var categoryDTO = mapper.Map<CategoryDTO>(category);
         return Results.Ok(categoryDTO);
     }
+    catch (KeyNotFoundException ex)
+    {
+        return Results.NotFound(new { message = ex.Message });
+    }
     catch (Exception ex)
     {
         return Results.Problem(ex.Message);
@@ -98,6 +122,10 @@ app.MapPost("api/v1/category", (CategoryDTO categoryDTO, ICategory categoryData,
         var newCategory = categoryData.AddCategory(category);
         var dTO = mapper.Map<CategoryDTO>(newCategory);
         return Results.Created($"/api/v1/category/{dTO.CategoryID}", dTO);
+    }
+    catch (KeyNotFoundException ex)
+    {
+        return Results.NotFound(new { message = ex.Message });
     }
     catch (Exception ex)
     {
@@ -125,6 +153,10 @@ app.MapDelete("api/v1/category/{id}", (int id, ICategory categoryData) =>
         categoryData.DeleteCategory(id);
         return Results.NoContent();
     }
+    catch (KeyNotFoundException ex)
+    {
+        return Results.NotFound(new { message = ex.Message });
+    }
     catch (Exception ex)
     {
         return Results.Problem(ex.Message);
@@ -150,6 +182,10 @@ app.MapGet("api/v1/customer/{id}", (int id, ICustomer customerData, IMapper mapp
         var customerDTO = mapper.Map<CustomerDTO>(customer);
         return Results.Ok(customerDTO);
     }
+    catch (KeyNotFoundException ex)
+    {
+        return Results.NotFound(new { message = ex.Message });
+    }
     catch (Exception ex)
     {
         return Results.Problem(ex.Message);
@@ -164,6 +200,10 @@ app.MapPost("api/v1/customer", (CustomerDTO customerDTO, ICustomer customerData,
         var newCustomer = customerData.AddCustomer(customer);
         var dTO = mapper.Map<CustomerDTO>(newCustomer);
         return Results.Created($"/api/v1/customer/{dTO.CustomerID}", dTO);
+    }
+    catch (KeyNotFoundException ex)
+    {
+        return Results.NotFound(new { message = ex.Message });
     }
     catch (Exception ex)
     {
@@ -194,6 +234,10 @@ app.MapDelete("api/v1/customer/{id}", (int id, ICustomer customerData) =>
         customerData.DeleteCustomer(id);
         return Results.NoContent();
     }
+    catch (KeyNotFoundException ex)
+    {
+        return Results.NotFound(new { message = ex.Message });
+    }
     catch (Exception ex)
     {
         return Results.Problem(ex.Message);
@@ -219,6 +263,10 @@ app.MapGet("api/v1/product/{id}", (int id, IProduct productData, IMapper mapper)
         var productDTO = mapper.Map<ProductDTO>(product);
         return Results.Ok(productDTO);
     }
+    catch (KeyNotFoundException ex)
+    {
+        return Results.NotFound(new { message = ex.Message });
+    }
     catch (Exception ex)
     {
         return Results.Problem(ex.Message);
@@ -233,6 +281,10 @@ app.MapPost("api/v1/product", (ProductDTO productDTO, IProduct productData, IMap
         var newProduct = productData.Addproduct(product);
         var dTO = mapper.Map<AddProductDTO>(newProduct);
         return Results.Created($"/api/v1/product/{dTO.ProductID}", dTO);
+    }
+    catch (KeyNotFoundException ex)
+    {
+        return Results.NotFound(new { message = ex.Message });
     }
     catch (Exception ex)
     {
@@ -254,7 +306,7 @@ app.MapPut("api/v1/product", (Product product, IProduct productData, IMapper map
     existingProduct.Stock = product.Stock;
     // Update the product in the database
     var updatedProduct = productData.UpdateProduct(existingProduct);
-    var productDTO = mapper.Map<AddProductDTO>(updatedProduct);
+    var productDTO = mapper.Map<ProductDTO>(updatedProduct);
     return Results.Ok(productDTO);
 }).RequireAuthorization();
 //delete Product
@@ -264,6 +316,10 @@ app.MapDelete("api/v1/product/{id}", (int id, IProduct productData) =>
     {
         productData.DeleteProduct(id);
         return Results.NoContent();
+    }
+    catch (KeyNotFoundException ex)
+    {
+        return Results.NotFound(new { message = ex.Message });
     }
     catch (Exception ex)
     {
@@ -290,6 +346,10 @@ app.MapGet("api/v1/sale/{id}", (int id, ISale saleData, IMapper mapper) =>
         var saleDTO = mapper.Map<GetSaleDTO>(sale);
         return Results.Ok(saleDTO);
     }
+    catch (KeyNotFoundException ex)
+    {
+        return Results.NotFound(new { message = ex.Message });
+    }
     catch (Exception ex)
     {
         return Results.Problem(ex.Message);
@@ -304,6 +364,10 @@ app.MapPost("api/v1/sale", (GetSaleDTO saleDTO, ISale saleData, IMapper mapper) 
         var newSale = saleData.AddSale(sale);
         var dTO = mapper.Map<AddSaleDTO>(newSale);
         return Results.Created($"/api/v1/sale/{dTO.SaleID}", dTO);
+    }
+    catch (KeyNotFoundException ex)
+    {
+        return Results.NotFound(new { message = ex.Message });
     }
     catch (Exception ex)
     {
@@ -333,6 +397,10 @@ app.MapDelete("api/v1/sale/{id}", (int id, ISale saleData) =>
     {
         saleData.DeleteSale(id);
         return Results.NoContent();
+    }
+    catch (KeyNotFoundException ex)
+    {
+        return Results.NotFound(new { message = ex.Message });
     }
     catch (Exception ex)
     {
@@ -376,6 +444,10 @@ app.MapGet("api/v1/saleitem/{id}", (int id, ISaleItem saleItemData, IMapper mapp
         var saleItemDTO = mapper.Map<GetSaleItemsDTO>(saleItem);
         return Results.Ok(saleItemDTO);
     }
+    catch (KeyNotFoundException ex)
+    {
+        return Results.NotFound(new { message = ex.Message });
+    }
     catch (Exception ex)
     {
         return Results.Problem(ex.Message);
@@ -390,6 +462,10 @@ app.MapPost("api/v1/saleitem", (AddSaleItemsDTO saleItemsDTO, ISaleItem saleItem
         var newSaleItem = saleItemData.AddSaleItem(saleItem);
         var dTO = mapper.Map<GetSaleItemsDTO>(newSaleItem);
         return Results.Created($"/api/v1/saleitem/{dTO.SaleItemID}", dTO);
+    }
+    catch (KeyNotFoundException ex)
+    {
+        return Results.NotFound(new { message = ex.Message });
     }
     catch (Exception ex)
     {
@@ -410,7 +486,7 @@ app.MapPut("api/v1/saleitem", (SaleItems saleItem, ISaleItem saleItemData, IMapp
     existingSaleItem.Price = saleItem.Price;
     // Update the sale item in the database
     var updatedSaleItem = saleItemData.UpdateSaleItem(existingSaleItem);
-    var saleItemDTO = mapper.Map<AddEmployeeDTO>(updatedSaleItem);
+    var saleItemDTO = mapper.Map<GetSaleItemsDTO>(updatedSaleItem);
     return Results.Ok(saleItemDTO);
 }).RequireAuthorization();
 //delete Sale Item
@@ -420,6 +496,10 @@ app.MapDelete("api/v1/saleitem/{id}", (int id, ISaleItem saleItemData) =>
     {
         saleItemData.DeleteSaleItem(id);
         return Results.NoContent();
+    }
+    catch (KeyNotFoundException ex)
+    {
+        return Results.NotFound(new { message = ex.Message });
     }
     catch (Exception ex)
     {
@@ -446,6 +526,10 @@ app.MapGet("api/v1/employee/{id}", (int id, IEmployee employeeData, IMapper mapp
         var employeeDTO = mapper.Map<EmployeeDTO>(employee);
         return Results.Ok(employeeDTO);
     }
+    catch (KeyNotFoundException ex)
+    {
+        return Results.NotFound(new { message = ex.Message });
+    }
     catch (Exception ex)
     {
         return Results.Problem(ex.Message);
@@ -460,6 +544,10 @@ app.MapPost("api/v1/employee", (EmployeeDTO employeeDTO, IEmployee employeeData,
         var newEmployee = employeeData.AddEmployee(employee);
         var dTO = mapper.Map<AddEmployeeDTO>(newEmployee);
         return Results.Created($"/api/v1/employee/{dTO.Name}", dTO);
+    }
+    catch (KeyNotFoundException ex)
+    {
+        return Results.NotFound(new { message = ex.Message });
     }
     catch (Exception ex)
     {
@@ -490,6 +578,10 @@ app.MapDelete("api/v1/employee/{id}", (int id, IEmployee employeeData) =>
         employeeData.DeleteEmployee(id);
         return Results.NoContent();
     }
+    catch (KeyNotFoundException ex)
+    {
+        return Results.NotFound(new { message = ex.Message });
+    }
     catch (Exception ex)
     {
         return Results.Problem(ex.Message);
@@ -508,8 +600,7 @@ app.MapPost("api/v1/login", (LoginDTO login, IAspUser aspuserData, IConfiguratio
     var user = aspuserData.Authenticate(login.Username, login.Password);
     if (user == null) return Results.Unauthorized();
 
-    var secretKey = config["Jwt:Key"]; // Ambil dari appsettings.json
-    var token = TokenHelper.GenerateJwtToken(user, secretKey);
+    var token = TokenHelper.GenerateJwtToken(user, jwtKey);
     return Results.Ok(new { token });
 });
 
@@ -522,6 +613,10 @@ app.MapPost("api/v1/register", (IAspUser aspuserData, AspUserDTO userdto, IMappe
         var newUser = aspuserData.RegisterUser(user);
         var userDTO = mapper.Map<AspUserDTO>(newUser);
         return Results.Created($"/api/v1/register/{userDTO.Username}", userDTO);
+    }
+    catch (KeyNotFoundException ex)
+    {
+        return Results.NotFound(new { message = ex.Message });
     }
     catch (Exception ex)
     {
@@ -546,6 +641,10 @@ app.MapGet("api/v1/user/{username}", (string username, IAspUser aspuserData, IMa
         }
         var userDTO = mapper.Map<AspUserDTO>(user);
         return Results.Ok(userDTO);
+    }
+    catch (KeyNotFoundException ex)
+    {
+        return Results.NotFound(new { message = ex.Message });
     }
     catch (Exception ex)
     {
