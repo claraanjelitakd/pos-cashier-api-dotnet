@@ -30,5 +30,5 @@ text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:
 <text class="l18" x="28" y="457" fill="#5B4A6B">     Keripik Kentang 68g   2 x 12.500   (Snack)</text>
 <text class="l19" x="28" y="478" fill="#5B4A6B">     totalAmount  41.500</text>
 <text class="l21" x="28" y="520" fill="#3B2A4A"><tspan fill="#B4235C" font-weight="700">$ </tspan>npx newman run docs/postman/POS-API.postman_collection.json</text>
-<text class="l22" x="28" y="541" fill="#B4235C">requests 39 / failed 0    assertions 36 / failed 0    avg response 6 ms</text>
+<text class="l22" x="28" y="541" fill="#B4235C">requests 43 / failed 0    assertions 45 / failed 0    avg response 8 ms</text>
 </svg>

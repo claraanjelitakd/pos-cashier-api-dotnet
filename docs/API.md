@@ -230,9 +230,9 @@ Response `200`:
 | --- | --- | --- | --- |
 | `POST` | `/api/v1/product` | JWT | Create a product in a category. |
 | `GET` | `/api/v1/product` | JWT | List all products. |
-| `GET` | `/api/v1/product/{id}` | JWT | Get one product. **Known issue.** |
-| `PUT` | `/api/v1/product` | JWT | Update name, price, stock, category and description. **Known issue.** |
-| `DELETE` | `/api/v1/product/{id}` | JWT | Delete a product. **Known issue.** |
+| `GET` | `/api/v1/product/{id}` | JWT | Get one product with its category. |
+| `PUT` | `/api/v1/product` | JWT | Update name, price, stock, category and description. |
+| `DELETE` | `/api/v1/product/{id}` | JWT | Delete a product. |
 
 ### `POST /api/v1/product`
 
@@ -286,15 +286,28 @@ Response `200`:
 
 ### `GET /api/v1/product/{id}`
 
-Get one product.
+Get one product with its category.
 
-> Known issue: Returns 500 because `ProductEF.GetProductById` is not implemented yet.
+Response `200`:
+
+```json
+{
+  "productID": 1,
+  "productName": "Teh Botol 350ml",
+  "price": 5000.0,
+  "stock": 120,
+  "categoryID": 1,
+  "description": "Teh melati dalam botol",
+  "category": {
+    "categoryID": 1,
+    "categoryName": "Minuman"
+  }
+}
+```
 
 ### `PUT /api/v1/product`
 
 Update name, price, stock, category and description.
-
-> Known issue: Returns 500 for the same reason (it looks the product up with `GetProductById`).
 
 Request body:
 
@@ -302,18 +315,29 @@ Request body:
 {
   "productID": 1,
   "productName": "Teh Botol 350ml",
-  "price": 6000,
-  "stock": 100,
+  "price": 5500,
+  "stock": 110,
   "categoryID": 1,
   "description": "Teh melati dalam botol"
 }
 ```
 
-### `DELETE /api/v1/product/{id}`
+Response `200`:
 
-Delete a product.
-
-> Known issue: Returns 500 for the same reason.
+```json
+{
+  "productID": 1,
+  "productName": "Teh Botol 350ml",
+  "price": 5500,
+  "stock": 110,
+  "categoryID": 1,
+  "description": "Teh melati dalam botol",
+  "category": {
+    "categoryID": 1,
+    "categoryName": "Minuman"
+  }
+}
+```
 
 ## Customers
 
@@ -651,8 +675,8 @@ Response `200`:
         "product": {
           "productID": 1,
           "productName": "Teh Botol 350ml",
-          "price": 5000.0,
-          "stock": 120,
+          "price": 5500.0,
+          "stock": 110,
           "categoryID": 1,
           "description": "Teh melati dalam botol",
           "category": {
@@ -714,8 +738,8 @@ Response `200`:
       "product": {
         "productID": 1,
         "productName": "Teh Botol 350ml",
-        "price": 5000.0,
-        "stock": 120,
+        "price": 5500.0,
+        "stock": 110,
         "categoryID": 1,
         "description": "Teh melati dalam botol",
         "category": {
@@ -754,7 +778,7 @@ Response `200`:
 | `POST` | `/api/v1/saleitem` | JWT | Add a product line to a sale. |
 | `GET` | `/api/v1/saleitem` | JWT | List all sale items, newest first, with their sale and product. |
 | `GET` | `/api/v1/saleitem/{id}` | JWT | Get one sale item. |
-| `PUT` | `/api/v1/saleitem` | JWT | Change the product, quantity or price of a line. **Known issue.** |
+| `PUT` | `/api/v1/saleitem` | JWT | Change the product, quantity or price of a line. |
 | `DELETE` | `/api/v1/saleitem/{id}` | JWT | Remove a line from a sale. |
 
 ### `POST /api/v1/saleitem`
@@ -833,8 +857,8 @@ Response `200`:
   "product": {
     "productID": 1,
     "productName": "Teh Botol 350ml",
-    "price": 5000.0,
-    "stock": 120,
+    "price": 5500.0,
+    "stock": 110,
     "categoryID": 1,
     "description": "Teh melati dalam botol",
     "category": null
@@ -848,8 +872,6 @@ Response `200`:
 
 Change the product, quantity or price of a line.
 
-> Known issue: The change is saved, but the response is 500 because the result is mapped to the wrong DTO (`AddEmployeeDTO`).
-
 Request body:
 
 ```json
@@ -862,6 +884,31 @@ Request body:
 }
 ```
 
+Response `200`:
+
+```json
+{
+  "saleItemID": 1,
+  "sale": {
+    "saleID": 1,
+    "saleDate": "2025-06-13T10:30:00",
+    "totalAmount": 36000.0,
+    "customerId": 1
+  },
+  "product": {
+    "productID": 1,
+    "productName": "Teh Botol 350ml",
+    "price": 5500.0,
+    "stock": 110,
+    "categoryID": 1,
+    "description": "Teh melati dalam botol",
+    "category": null
+  },
+  "price": 5500,
+  "quantity": 3
+}
+```
+
 ## Status codes
 
 | Code | When |
@@ -870,5 +917,5 @@ Request body:
 | `201 Created` | A new record was created. The `Location` header points to it. |
 | `204 No Content` | Delete succeeded. |
 | `401 Unauthorized` | Missing or expired token, or wrong username/password on login. |
-| `404 Not Found` | `GET /sale/invoice/{id}` for a sale that does not exist. |
-| `500` (Problem Details) | Most other lookups of a missing id. The service layer throws, and the endpoint returns the message, for example `Category not found.` |
+| `404 Not Found` | The id or username does not exist. The body has a message, for example `{"message": "Category not found."}`. |
+| `500` | Unexpected server or database error. |

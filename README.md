@@ -11,7 +11,7 @@
 <img src="https://img.shields.io/badge/JWT-EFE7FB?style=flat-square&logo=jsonwebtokens&logoColor=6B4BA1" alt="JWT" />
 <img src="https://img.shields.io/badge/AutoMapper-FFEDE6?style=flat-square" alt="AutoMapper" />
 <img src="https://img.shields.io/badge/Docker_Compose-FCE4EC?style=flat-square&logo=docker&logoColor=B4235C" alt="Docker Compose" />
-<img src="https://img.shields.io/badge/Postman-39_requests_passing-EFE7FB?style=flat-square&logo=postman&logoColor=6B4BA1" alt="Postman: 39 requests" />
+<img src="https://img.shields.io/badge/Postman-43_requests_passing-EFE7FB?style=flat-square&logo=postman&logoColor=6B4BA1" alt="Postman: 43 requests" />
 
 [Quick start](#quick-start) · [API reference](docs/API.md) · [Postman collection](docs/postman/POS-API.postman_collection.json) · [Test report](#testing)
 
@@ -32,7 +32,7 @@ It was built as my final exam (UAS) project for an API programming course at Uni
 - **39 endpoints over 7 resources.** Full CRUD for categories, products, customers, employees, sales, sale items and users.
 - **Invoice in one call.** `GET /api/v1/sale/invoice/{id}` returns the sale with its customer, line items, products and categories, loaded with EF Core `Include` / `ThenInclude`.
 - **JWT authentication.** Register and log in to get a token valid for 1 hour. Every other endpoint is protected with `RequireAuthorization()`.
-- **Hashed passwords.** Passwords are hashed with SHA-256 before they are stored.
+- **Hashed passwords.** Passwords are hashed with SHA-256 before they are stored, and the JWT signing key comes from configuration, not from the code.
 - **DTOs and AutoMapper.** Entities never leave the API directly. Request and response shapes are separate DTOs mapped with AutoMapper profiles.
 - **Repository pattern.** Each resource has an interface (`ICategory`, `ISale`, ...) and an EF Core implementation, registered through dependency injection.
 - **Code-first database.** The schema comes from EF Core migrations, with foreign keys and cascade deletes between categories, products, customers, sales and sale items.
@@ -142,8 +142,8 @@ The full SQL schema is in [`docs/database/schema.sql`](docs/database/schema.sql)
 ### Option 1: Docker (no .NET or SQL Server needed)
 
 ```bash
-git clone https://github.com/claraanjelitakd/UAS_API_72230607.git
-cd UAS_API_72230607
+git clone https://github.com/claraanjelitakd/pos-cashier-api-dotnet.git
+cd pos-cashier-api-dotnet
 cp .env.example .env          # then change SA_PASSWORD and JWT_KEY
 docker compose up --build
 ```
@@ -155,8 +155,8 @@ The API runs on `http://localhost:5235`. Compose starts SQL Server 2022, creates
 Requirements: [.NET 9 SDK](https://dotnet.microsoft.com/download), SQL Server or SQL Server Express, and the EF Core CLI (`dotnet tool install -g dotnet-ef`).
 
 ```bash
-git clone https://github.com/claraanjelitakd/UAS_API_72230607.git
-cd UAS_API_72230607
+git clone https://github.com/claraanjelitakd/pos-cashier-api-dotnet.git
+cd pos-cashier-api-dotnet
 
 # appsettings.json points to .\SQLEXPRESS with Windows authentication.
 # To use another server, override it (and the JWT secret) with environment variables
@@ -214,7 +214,7 @@ Example: `GET /api/v1/sale/invoice/1`
   "customer": { "customerID": 1, "name": "Budi Santoso", "phoneNumber": "081234567899", "email": "budi@example.com", "address": "Jl. Kaliurang Km 5, Yogyakarta" },
   "saleItems": [
     { "saleItemID": 1, "saleID": 1, "productID": 1, "quantity": 3, "price": 5500.0,
-      "product": { "productID": 1, "productName": "Teh Botol 350ml", "price": 5000.0, "stock": 120, "categoryID": 1,
+      "product": { "productID": 1, "productName": "Teh Botol 350ml", "price": 5500.0, "stock": 110, "categoryID": 1,
                    "description": "Teh melati dalam botol", "category": { "categoryID": 1, "categoryName": "Minuman" } } },
     { "saleItemID": 2, "saleID": 1, "productID": 2, "quantity": 2, "price": 12500.0,
       "product": { "productID": 2, "productName": "Keripik Kentang 68g", "price": 12500.0, "stock": 40, "categoryID": 2,
@@ -229,24 +229,30 @@ During development the endpoints were tested by hand in **Postman** and **Insomn
 
 | | Executed | Failed |
 | --- | --- | --- |
-| Requests | 39 | 0 |
-| Assertions | 36 | 0 |
+| Requests | 43 | 0 |
+| Assertions | 45 | 0 |
 
-The collection runs in order (register, login, create, read, update, invoice, then cleanup), saves the token and new ids in variables, and deletes its own data at the end, so it can be run again on the same database. The HTML report is in [`docs/testing/postman-report.html`](docs/testing/postman-report.html) (download it and open it in a browser).
+The collection covers all 39 endpoints plus negative cases (wrong password, missing token, missing id). It runs in order (register, login, create, read, update, invoice, then cleanup), saves the token and new ids in variables, and deletes its own data at the end, so it can be run again on the same database. The HTML report is in [`docs/testing/postman-report.html`](docs/testing/postman-report.html) (download it and open it in a browser).
 
 ```bash
 docker compose up -d --build
 npx newman run docs/postman/POS-API.postman_collection.json
 ```
 
-## Known issues and next steps
+## Changelog
 
-Found while writing these docs. The four requests below are in the collection without a status assertion, and each one is marked in [docs/API.md](docs/API.md).
+**December 2026 (documentation pass)**
 
-- `GET /product/{id}`, `PUT /product` and `DELETE /product/{id}` return 500 because `ProductEF.GetProductById` is still `NotImplementedException`.
-- `PUT /saleitem` saves the change but returns 500, because the result is mapped to `AddEmployeeDTO` instead of a sale item DTO.
-- A missing id returns 500 with a message (for example `Category not found.`) instead of 404.
-- Next steps: move the JWT key out of `appsettings.json` into user secrets or environment variables, switch password hashing to a salted algorithm (BCrypt or ASP.NET Core Identity's hasher), hide password hashes from `GET /user`, and add Swagger UI or Scalar for interactive docs.
+- Implemented `ProductEF.GetProductById`, so `GET`, `PUT` and `DELETE /product/{id}` work.
+- `PUT /saleitem` now returns the updated sale item instead of failing on a wrong DTO mapping.
+- A missing id now answers `404` with a message instead of `500`.
+- The JWT signing key is no longer committed: it is read from `Jwt__Key` (or `appsettings.Development.json` for local development), and the app refuses to start without one.
+
+## Next steps
+
+- Switch password hashing to a salted algorithm (BCrypt or ASP.NET Core Identity's hasher) and stop returning password hashes from `GET /user`.
+- Add Swagger UI or Scalar for interactive docs.
+- Add unit tests for the repositories.
 
 ## Author
 
