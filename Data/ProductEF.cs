@@ -70,7 +70,14 @@ namespace UAS_POS_CLARA.Data
 
         public Product GetProductById(int productId)
         {
-            throw new NotImplementedException();
+            var product = _context.Products
+                .Include(p => p.Category)
+                .FirstOrDefault(p => p.ProductID == productId);
+            if (product == null)
+            {
+                throw new KeyNotFoundException("Product not found.");
+            }
+            return product;
         }
 
         public IEnumerable<Product> GetProductsByCategory(int categoryId)

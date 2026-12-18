@@ -1,3 +1,0 @@
-﻿<Project>
-  <Import Project="..\buildMultiTargeting\UAS_POS_CLARA.props" />
-</Project>
