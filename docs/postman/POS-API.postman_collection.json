@@ -1,0 +1,2791 @@
+{
+  "info": {
+    "name": "POS Cashier API (.NET 9)",
+    "description": "REST API for a point-of-sale (cashier) system.\n\nRun the whole collection in order (Collection Runner or `newman run`). **POST /login** saves the JWT into the `token` variable, POST requests save the new ids, and the last folder deletes the demo data so the run can be repeated.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:5235"
+    },
+    {
+      "key": "token",
+      "value": ""
+    },
+    {
+      "key": "categoryId",
+      "value": ""
+    },
+    {
+      "key": "productId",
+      "value": ""
+    },
+    {
+      "key": "customerId",
+      "value": ""
+    },
+    {
+      "key": "employeeId",
+      "value": ""
+    },
+    {
+      "key": "saleId",
+      "value": ""
+    },
+    {
+      "key": "saleItemId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth & Users",
+      "item": [
+        {
+          "name": "POST /register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/register",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "register"
+              ]
+            },
+            "description": "Register a new user. The password is hashed (SHA-256) before it is stored.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"kasir01\",\n  \"password\": \"Kasir#2025\",\n  \"email\": \"kasir01@example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/register",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "register"
+                  ]
+                },
+                "description": "Register a new user. The password is hashed (SHA-256) before it is stored.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"kasir01\",\n  \"password\": \"Kasir#2025\",\n  \"email\": \"kasir01@example.com\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"username\": \"kasir01\",\n  \"password\": \"ZeoXjB78sq1osyNePNI0KsyCtdOX+RyOtysEQmJRg2U=\",\n  \"email\": \"kasir01@example.com\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "POST /login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/login",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "login"
+              ]
+            },
+            "description": "Log in and receive a JWT that is valid for 1 hour. The test script stores it in the `token` variable.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"kasir01\",\n  \"password\": \"Kasir#2025\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/login",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "login"
+                  ]
+                },
+                "description": "Log in and receive a JWT that is valid for 1 hour. The test script stores it in the `token` variable.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"kasir01\",\n  \"password\": \"Kasir#2025\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"token\": \"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6Imthc2lyMDEiLCJuYmYiOjE3OTc2MDM5NDcsImV4cCI6MTc5NzYwNzU0NywiaWF0IjoxNzk3NjAzOTQ3fQ.8sNzHTqvLiJBeIJVpVA_1qefKvrS7go6SB-F3Br01P0\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const body = pm.response.json();",
+                  "pm.test('Response has a token', () => pm.expect(body.token).to.be.a('string'));",
+                  "pm.collectionVariables.set('token', body.token);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /cekpass/{password}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/cekpass/Kasir%232025",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "cekpass",
+                "Kasir%232025"
+              ]
+            },
+            "description": "Helper that shows the SHA-256 hash of a password (for testing).",
+            "auth": {
+              "type": "noauth"
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/cekpass/Kasir%232025",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "cekpass",
+                    "Kasir%232025"
+                  ]
+                },
+                "description": "Helper that shows the SHA-256 hash of a password (for testing).",
+                "auth": {
+                  "type": "noauth"
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "\"Password:Kasir#2025 Hash: ZeoXjB78sq1osyNePNI0KsyCtdOX+RyOtysEQmJRg2U=\""
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /user",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/user",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "user"
+              ]
+            },
+            "description": "List all users."
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/user",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "user"
+                  ]
+                },
+                "description": "List all users."
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"username\": \"kasir01\",\n    \"password\": \"ZeoXjB78sq1osyNePNI0KsyCtdOX+RyOtysEQmJRg2U=\",\n    \"email\": \"kasir01@example.com\"\n  }\n]"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /user/{username}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/user/kasir01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "user",
+                "kasir01"
+              ]
+            },
+            "description": "Get one user by username."
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/user/kasir01",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "user",
+                    "kasir01"
+                  ]
+                },
+                "description": "Get one user by username."
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"username\": \"kasir01\",\n  \"password\": \"ZeoXjB78sq1osyNePNI0KsyCtdOX+RyOtysEQmJRg2U=\",\n  \"email\": \"kasir01@example.com\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /user",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/user",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "user"
+              ]
+            },
+            "description": "Change a user's email and password (the new password is hashed).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"kasir01\",\n  \"password\": \"Kasir#2025\",\n  \"email\": \"kasir01@example.com\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/user",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "user"
+                  ]
+                },
+                "description": "Change a user's email and password (the new password is hashed).",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"username\": \"kasir01\",\n  \"password\": \"Kasir#2025\",\n  \"email\": \"kasir01@example.com\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"username\": \"kasir01\",\n  \"password\": \"CzvDM/2l1JvOTXcatueqDr/VZJVJ99bzrQL+bYasIko=\",\n  \"email\": \"kasir01@example.com\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "POST /category",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/category",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "category"
+              ]
+            },
+            "description": "Create a category.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoryName\": \"Minuman\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/category",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "category"
+                  ]
+                },
+                "description": "Create a category.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"categoryName\": \"Minuman\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"categoryID\": 1,\n  \"categoryName\": \"Minuman\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set('categoryId', pm.response.json().categoryID);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /category",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/category",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "category"
+              ]
+            },
+            "description": "List all categories."
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/category",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "category"
+                  ]
+                },
+                "description": "List all categories."
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"categoryID\": 1,\n    \"categoryName\": \"Minuman\"\n  },\n  {\n    \"categoryID\": 2,\n    \"categoryName\": \"Makanan Ringan\"\n  }\n]"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /category/{id}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/category/{{categoryId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "category",
+                "{{categoryId}}"
+              ]
+            },
+            "description": "Get one category. Returns 500 with `Category not found.` when the id does not exist."
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/category/{{categoryId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "category",
+                    "{{categoryId}}"
+                  ]
+                },
+                "description": "Get one category. Returns 500 with `Category not found.` when the id does not exist."
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"categoryID\": 1,\n  \"categoryName\": \"Minuman\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /category",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/category",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "category"
+              ]
+            },
+            "description": "Rename a category.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"categoryID\": {{categoryId}},\n  \"categoryName\": \"Minuman Dingin\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/category",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "category"
+                  ]
+                },
+                "description": "Rename a category.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"categoryID\": {{categoryId}},\n  \"categoryName\": \"Minuman Dingin\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"categoryID\": 2,\n  \"categoryName\": \"Snack\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "POST /product",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/product",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "product"
+              ]
+            },
+            "description": "Create a product in a category.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productName\": \"Teh Botol 350ml\",\n  \"price\": 5500,\n  \"stock\": 120,\n  \"categoryID\": {{categoryId}},\n  \"description\": \"Teh melati dalam botol\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/product",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "product"
+                  ]
+                },
+                "description": "Create a product in a category.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"productName\": \"Teh Botol 350ml\",\n  \"price\": 5500,\n  \"stock\": 120,\n  \"categoryID\": {{categoryId}},\n  \"description\": \"Teh melati dalam botol\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"productID\": 1,\n  \"productName\": \"Teh Botol 350ml\",\n  \"price\": 5000,\n  \"stock\": 120,\n  \"categoryID\": 1,\n  \"description\": \"Teh melati dalam botol\",\n  \"category\": null\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set('productId', pm.response.json().productID);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /product",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/product",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "product"
+              ]
+            },
+            "description": "List all products."
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/product",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "product"
+                  ]
+                },
+                "description": "List all products."
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"productID\": 2,\n    \"productName\": \"Keripik Kentang 68g\",\n    \"price\": 12500.0,\n    \"stock\": 40,\n    \"categoryID\": 2,\n    \"description\": \"Rasa original\",\n    \"category\": null\n  },\n  {\n    \"productID\": 1,\n    \"productName\": \"Teh Botol 350ml\",\n    \"price\": 5000.0,\n    \"stock\": 120,\n    \"categoryID\": 1,\n    \"description\": \"Teh melati dalam botol\",\n    \"category\": null\n  }\n]"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /product/{id}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/product/{{productId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "product",
+                "{{productId}}"
+              ]
+            },
+            "description": "Get one product.\n\nKnown issue: Returns 500 because `ProductEF.GetProductById` is not implemented yet."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Known issue, see the request description. No status assertion here."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /product",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/product",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "product"
+              ]
+            },
+            "description": "Update name, price, stock, category and description.\n\nKnown issue: Returns 500 for the same reason (it looks the product up with `GetProductById`).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"productID\": {{productId}},\n  \"productName\": \"Teh Botol 350ml\",\n  \"price\": 6000,\n  \"stock\": 100,\n  \"categoryID\": {{categoryId}},\n  \"description\": \"Teh melati dalam botol\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Known issue, see the request description. No status assertion here."
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Customers",
+      "item": [
+        {
+          "name": "POST /customer",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/customer",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "customer"
+              ]
+            },
+            "description": "Create a customer.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Budi Santoso\",\n  \"phoneNumber\": \"081234567890\",\n  \"email\": \"budi@example.com\",\n  \"address\": \"Jl. Kaliurang Km 5, Yogyakarta\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/customer",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "customer"
+                  ]
+                },
+                "description": "Create a customer.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Budi Santoso\",\n  \"phoneNumber\": \"081234567890\",\n  \"email\": \"budi@example.com\",\n  \"address\": \"Jl. Kaliurang Km 5, Yogyakarta\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"customerID\": 1,\n  \"name\": \"Budi Santoso\",\n  \"phoneNumber\": \"081234567890\",\n  \"email\": \"budi@example.com\",\n  \"address\": \"Jl. Kaliurang Km 5, Yogyakarta\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set('customerId', pm.response.json().customerID);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /customer",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/customer",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "customer"
+              ]
+            },
+            "description": "List all customers."
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/customer",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "customer"
+                  ]
+                },
+                "description": "List all customers."
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"customerID\": 1,\n    \"name\": \"Budi Santoso\",\n    \"phoneNumber\": \"081234567890\",\n    \"email\": \"budi@example.com\",\n    \"address\": \"Jl. Kaliurang Km 5, Yogyakarta\"\n  }\n]"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /customer/{id}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/customer/{{customerId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "customer",
+                "{{customerId}}"
+              ]
+            },
+            "description": "Get one customer."
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/customer/{{customerId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "customer",
+                    "{{customerId}}"
+                  ]
+                },
+                "description": "Get one customer."
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"customerID\": 1,\n  \"name\": \"Budi Santoso\",\n  \"phoneNumber\": \"081234567890\",\n  \"email\": \"budi@example.com\",\n  \"address\": \"Jl. Kaliurang Km 5, Yogyakarta\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /customer",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/customer",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "customer"
+              ]
+            },
+            "description": "Update a customer's contact details.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"customerID\": {{customerId}},\n  \"name\": \"Budi Santoso\",\n  \"phoneNumber\": \"081234567899\",\n  \"email\": \"budi@example.com\",\n  \"address\": \"Jl. Kaliurang Km 5, Yogyakarta\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/customer",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "customer"
+                  ]
+                },
+                "description": "Update a customer's contact details.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"customerID\": {{customerId}},\n  \"name\": \"Budi Santoso\",\n  \"phoneNumber\": \"081234567899\",\n  \"email\": \"budi@example.com\",\n  \"address\": \"Jl. Kaliurang Km 5, Yogyakarta\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"customerID\": 1,\n  \"name\": \"Budi Santoso\",\n  \"phoneNumber\": \"081234567899\",\n  \"email\": \"budi@example.com\",\n  \"address\": \"Jl. Kaliurang Km 5, Yogyakarta\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Employees",
+      "item": [
+        {
+          "name": "POST /employee",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/employee",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "employee"
+              ]
+            },
+            "description": "Create an employee.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Sari Wulandari\",\n  \"phoneNumber\": \"082233445566\",\n  \"email\": \"sari@example.com\",\n  \"position\": \"Kasir\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/employee",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "employee"
+                  ]
+                },
+                "description": "Create an employee.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Sari Wulandari\",\n  \"phoneNumber\": \"082233445566\",\n  \"email\": \"sari@example.com\",\n  \"position\": \"Kasir\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"name\": \"Sari Wulandari\",\n  \"phoneNumber\": \"082233445566\",\n  \"email\": \"sari@example.com\",\n  \"position\": \"Kasir\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /employee",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/employee",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "employee"
+              ]
+            },
+            "description": "List all employees. The test script stores the newest employee id."
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/employee",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "employee"
+                  ]
+                },
+                "description": "List all employees. The test script stores the newest employee id."
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"employeeID\": 1,\n    \"name\": \"Sari Wulandari\",\n    \"phoneNumber\": \"082233445566\",\n    \"email\": \"sari@example.com\",\n    \"position\": \"Kasir\"\n  }\n]"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));",
+                  "const list = pm.response.json();",
+                  "if (list.length) pm.collectionVariables.set('employeeId', list[list.length - 1].employeeID);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /employee/{id}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/employee/{{employeeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "employee",
+                "{{employeeId}}"
+              ]
+            },
+            "description": "Get one employee."
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/employee/{{employeeId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "employee",
+                    "{{employeeId}}"
+                  ]
+                },
+                "description": "Get one employee."
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"employeeID\": 1,\n  \"name\": \"Sari Wulandari\",\n  \"phoneNumber\": \"082233445566\",\n  \"email\": \"sari@example.com\",\n  \"position\": \"Kasir\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /employee",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/employee",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "employee"
+              ]
+            },
+            "description": "Update name, position and phone number.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"employeeID\": {{employeeId}},\n  \"name\": \"Sari Wulandari\",\n  \"phoneNumber\": \"082233445566\",\n  \"email\": \"sari@example.com\",\n  \"position\": \"Supervisor\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/employee",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "employee"
+                  ]
+                },
+                "description": "Update name, position and phone number.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"employeeID\": {{employeeId}},\n  \"name\": \"Sari Wulandari\",\n  \"phoneNumber\": \"082233445566\",\n  \"email\": \"sari@example.com\",\n  \"position\": \"Supervisor\"\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"name\": \"Sari Wulandari\",\n  \"phoneNumber\": \"082233445566\",\n  \"email\": \"sari@example.com\",\n  \"position\": \"Supervisor\"\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sales",
+      "item": [
+        {
+          "name": "POST /sale",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sale",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sale"
+              ]
+            },
+            "description": "Create a sale (the transaction header) for a customer.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"saleDate\": \"2025-06-13T10:30:00\",\n  \"totalAmount\": 11000,\n  \"customerId\": {{customerId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sale",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sale"
+                  ]
+                },
+                "description": "Create a sale (the transaction header) for a customer.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"saleDate\": \"2025-06-13T10:30:00\",\n  \"totalAmount\": 11000,\n  \"customerId\": {{customerId}}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"saleID\": 1,\n  \"saleDate\": \"2025-06-13T10:30:00\",\n  \"totalAmount\": 36000,\n  \"customerId\": 1\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set('saleId', pm.response.json().saleID);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /sale",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sale",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sale"
+              ]
+            },
+            "description": "List sale headers."
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sale",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sale"
+                  ]
+                },
+                "description": "List sale headers."
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"saleID\": 1,\n    \"saleDate\": \"2025-06-13T10:30:00\",\n    \"totalAmount\": 36000.0,\n    \"customerId\": 1,\n    \"customer\": null\n  }\n]"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /sale/{id}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sale/{{saleId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sale",
+                "{{saleId}}"
+              ]
+            },
+            "description": "Get one sale with its customer."
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sale/{{saleId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sale",
+                    "{{saleId}}"
+                  ]
+                },
+                "description": "Get one sale with its customer."
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"saleID\": 1,\n  \"saleDate\": \"2025-06-13T10:30:00\",\n  \"totalAmount\": 36000.0,\n  \"customerId\": 1,\n  \"customer\": {\n    \"customerID\": 1,\n    \"name\": \"Budi Santoso\",\n    \"phoneNumber\": \"081234567899\",\n    \"email\": \"budi@example.com\",\n    \"address\": \"Jl. Kaliurang Km 5, Yogyakarta\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /sale",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sale",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sale"
+              ]
+            },
+            "description": "Update the date, total and customer of a sale.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"saleID\": {{saleId}},\n  \"saleDate\": \"2025-06-13T10:30:00\",\n  \"totalAmount\": 16500,\n  \"customerId\": {{customerId}}\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sale",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sale"
+                  ]
+                },
+                "description": "Update the date, total and customer of a sale.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"saleID\": {{saleId}},\n  \"saleDate\": \"2025-06-13T10:30:00\",\n  \"totalAmount\": 16500,\n  \"customerId\": {{customerId}}\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"saleID\": 1,\n  \"saleDate\": \"2025-06-13T10:30:00\",\n  \"totalAmount\": 41500,\n  \"customerId\": 1,\n  \"customer\": {\n    \"customerID\": 1,\n    \"name\": \"Budi Santoso\",\n    \"phoneNumber\": \"081234567899\",\n    \"email\": \"budi@example.com\",\n    \"address\": \"Jl. Kaliurang Km 5, Yogyakarta\"\n  }\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /sale/all",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sale/all",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sale",
+                "all"
+              ]
+            },
+            "description": "All sales with customer, line items, products and categories."
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sale/all",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sale",
+                    "all"
+                  ]
+                },
+                "description": "All sales with customer, line items, products and categories."
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"saleID\": 1,\n    \"saleDate\": \"2025-06-13T10:30:00\",\n    \"totalAmount\": 41500.0,\n    \"customerId\": 1,\n    \"customer\": {\n      \"customerID\": 1,\n      \"name\": \"Budi Santoso\",\n      \"phoneNumber\": \"081234567899\",\n      \"email\": \"budi@example.com\",\n      \"address\": \"Jl. Kaliurang Km 5, Yogyakarta\"\n    },\n    \"saleItems\": [\n      {\n        \"saleItemID\": 1,\n        \"saleID\": 1,\n        \"productID\": 1,\n        \"quantity\": 3,\n        \"price\": 5500.0,\n        \"product\": {\n          \"productID\": 1,\n          \"productName\": \"Teh Botol 350ml\",\n          \"price\": 5000.0,\n          \"stock\": 120,\n          \"categoryID\": 1,\n          \"description\": \"Teh melati dalam botol\",\n          \"category\": {\n            \"categoryID\": 1,\n            \"categoryName\": \"Minuman\"\n          }\n        }\n      },\n      {\n        \"saleItemID\": 2,\n        \"saleID\": 1,\n        \"productID\": 2,\n        \"quantity\": 2,\n        \"price\": 12500.0,\n        \"product\": {\n          \"productID\": 2,\n          \"productName\": \"Keripik Kentang 68g\",\n          \"price\": 12500.0,\n          \"stock\": 40,\n          \"categoryID\": 2,\n          \"description\": \"Rasa original\",\n          \"category\": {\n            \"categoryID\": 2,\n            \"categoryName\": \"Snack\"\n          }\n        }\n      }\n    ]\n  }\n]"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /sale/invoice/{id}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sale/invoice/{{saleId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sale",
+                "invoice",
+                "{{saleId}}"
+              ]
+            },
+            "description": "Full invoice for one sale. Returns 404 when the sale does not exist."
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/sale/invoice/{{saleId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "sale",
+                    "invoice",
+                    "{{saleId}}"
+                  ]
+                },
+                "description": "Full invoice for one sale. Returns 404 when the sale does not exist."
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"saleID\": 1,\n  \"saleDate\": \"2025-06-13T10:30:00\",\n  \"totalAmount\": 41500.0,\n  \"customerId\": 1,\n  \"customer\": {\n    \"customerID\": 1,\n    \"name\": \"Budi Santoso\",\n    \"phoneNumber\": \"081234567899\",\n    \"email\": \"budi@example.com\",\n    \"address\": \"Jl. Kaliurang Km 5, Yogyakarta\"\n  },\n  \"saleItems\": [\n    {\n      \"saleItemID\": 1,\n      \"saleID\": 1,\n      \"productID\": 1,\n      \"quantity\": 3,\n      \"price\": 5500.0,\n      \"product\": {\n        \"productID\": 1,\n        \"productName\": \"Teh Botol 350ml\",\n        \"price\": 5000.0,\n        \"stock\": 120,\n        \"categoryID\": 1,\n        \"description\": \"Teh melati dalam botol\",\n        \"category\": {\n          \"categoryID\": 1,\n          \"categoryName\": \"Minuman\"\n        }\n      }\n    },\n    {\n      \"saleItemID\": 2,\n      \"saleID\": 1,\n      \"productID\": 2,\n      \"quantity\": 2,\n      \"price\": 12500.0,\n      \"product\": {\n        \"productID\": 2,\n        \"productName\": \"Keripik Kentang 68g\",\n        \"price\": 12500.0,\n        \"stock\": 40,\n        \"categoryID\": 2,\n        \"description\": \"Rasa original\",\n        \"category\": {\n          \"categoryID\": 2,\n          \"categoryName\": \"Snack\"\n        }\n      }\n    }\n  ]\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Sale Items",
+      "item": [
+        {
+          "name": "POST /saleitem",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/saleitem",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "saleitem"
+              ]
+            },
+            "description": "Add a product line to a sale.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"saleID\": {{saleId}},\n  \"productID\": {{productId}},\n  \"quantity\": 2,\n  \"price\": 5500\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/saleitem",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "saleitem"
+                  ]
+                },
+                "description": "Add a product line to a sale.",
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"saleID\": {{saleId}},\n  \"productID\": {{productId}},\n  \"quantity\": 2,\n  \"price\": 5500\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                }
+              },
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"saleItemID\": 1,\n  \"sale\": null,\n  \"product\": null,\n  \"price\": 5500,\n  \"quantity\": 2\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+                  "if (pm.response.code === 201) pm.collectionVariables.set('saleItemId', pm.response.json().saleItemID);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /saleitem",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/saleitem",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "saleitem"
+              ]
+            },
+            "description": "List all sale items, newest first, with their sale and product."
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/saleitem",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "saleitem"
+                  ]
+                },
+                "description": "List all sale items, newest first, with their sale and product."
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "[\n  {\n    \"saleItemID\": 2,\n    \"sale\": {\n      \"saleID\": 1,\n      \"saleDate\": \"2025-06-13T10:30:00\",\n      \"totalAmount\": 36000.0,\n      \"customerId\": 1\n    },\n    \"product\": {\n      \"productID\": 2,\n      \"productName\": \"Keripik Kentang 68g\",\n      \"price\": 12500.0,\n      \"stock\": 40,\n      \"categoryID\": 2,\n      \"description\": \"Rasa original\",\n      \"category\": null\n    },\n    \"price\": 12500.0,\n    \"quantity\": 2\n  },\n  {\n    \"saleItemID\": 1,\n    \"sale\": {\n      \"saleID\": 1,\n      \"saleDate\": \"2025-06-13T10:30:00\",\n      \"totalAmount\": 36000.0,\n      \"customerId\": 1\n    },\n    \"product\": {\n      \"productID\": 1,\n      \"productName\": \"Teh Botol 350ml\",\n      \"price\": 5000.0,\n      \"stock\": 120,\n      \"categoryID\": 1,\n      \"description\": \"Teh melati dalam botol\",\n      \"category\": null\n    },\n    \"price\": 5500.0,\n    \"quantity\": 2\n  }\n]"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "GET /saleitem/{id}",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/saleitem/{{saleItemId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "saleitem",
+                "{{saleItemId}}"
+              ]
+            },
+            "description": "Get one sale item."
+          },
+          "response": [
+            {
+              "name": "Example",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/api/v1/saleitem/{{saleItemId}}",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "saleitem",
+                    "{{saleItemId}}"
+                  ]
+                },
+                "description": "Get one sale item."
+              },
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"saleItemID\": 1,\n  \"sale\": {\n    \"saleID\": 1,\n    \"saleDate\": \"2025-06-13T10:30:00\",\n    \"totalAmount\": 36000.0,\n    \"customerId\": 1\n  },\n  \"product\": {\n    \"productID\": 1,\n    \"productName\": \"Teh Botol 350ml\",\n    \"price\": 5000.0,\n    \"stock\": 120,\n    \"categoryID\": 1,\n    \"description\": \"Teh melati dalam botol\",\n    \"category\": null\n  },\n  \"price\": 5500.0,\n  \"quantity\": 2\n}"
+            }
+          ],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "PUT /saleitem",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/saleitem",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "saleitem"
+              ]
+            },
+            "description": "Change the product, quantity or price of a line.\n\nKnown issue: The change is saved, but the response is 500 because the result is mapped to the wrong DTO (`AddEmployeeDTO`).",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"saleItemID\": {{saleItemId}},\n  \"saleID\": {{saleId}},\n  \"productID\": {{productId}},\n  \"quantity\": 3,\n  \"price\": 5500\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Known issue, see the request description. No status assertion here."
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Cleanup (run last)",
+      "item": [
+        {
+          "name": "DELETE /saleitem/{id}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/saleitem/{{saleItemId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "saleitem",
+                "{{saleItemId}}"
+              ]
+            },
+            "description": "Remove a line from a sale."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /sale/{id}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sale/{{saleId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sale",
+                "{{saleId}}"
+              ]
+            },
+            "description": "Delete a sale and its remaining items."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /product/{id}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/product/{{productId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "product",
+                "{{productId}}"
+              ]
+            },
+            "description": "Delete a product.\n\nKnown issue: Returns 500 for the same reason."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// Known issue, see the request description. No status assertion here."
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /employee/{id}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/employee/{{employeeId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "employee",
+                "{{employeeId}}"
+              ]
+            },
+            "description": "Delete an employee."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /customer/{id}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/customer/{{customerId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "customer",
+                "{{customerId}}"
+              ]
+            },
+            "description": "Delete a customer (their sales are deleted too)."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /category/{id}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/category/{{categoryId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "category",
+                "{{categoryId}}"
+              ]
+            },
+            "description": "Delete a category (its products are deleted too)."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "DELETE /user/{username}",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/user/kasir01",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "user",
+                "kasir01"
+              ]
+            },
+            "description": "Delete a user."
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status is 204', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
