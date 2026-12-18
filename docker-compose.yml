@@ -1,0 +1,37 @@
+# One-command demo: SQL Server + schema + the POS API.
+#   cp .env.example .env
+#   docker compose up --build
+# API: http://localhost:5235  ·  OpenAPI spec: http://localhost:5235/openapi/v1.json
+services:
+  db:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    environment:
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: ${SA_PASSWORD}
+    volumes:
+      - pos-data:/var/opt/mssql
+
+  db-init:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    depends_on: [db]
+    environment:
+      SA_PASSWORD: ${SA_PASSWORD}
+    volumes:
+      - ./docker/init-db.sh:/init-db.sh:ro
+      - ./docs/database/schema.sql:/schema.sql:ro
+    entrypoint: ["/bin/bash", "/init-db.sh"]
+    restart: "no"
+
+  api:
+    build: .
+    depends_on:
+      db-init:
+        condition: service_completed_successfully
+    environment:
+      ConnectionStrings__DefaultConnection: "Server=db,1433;Database=UAS_Clara0607;User Id=sa;Password=${SA_PASSWORD};TrustServerCertificate=True;"
+      Jwt__Key: ${JWT_KEY}
+    ports:
+      - "${API_PORT:-5235}:8080"
+
+volumes:
+  pos-data:

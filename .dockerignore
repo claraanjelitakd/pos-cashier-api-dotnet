@@ -1,0 +1,6 @@
+bin/
+obj/
+.git/
+docs/
+*.ipynb
+UAS_API_72230607/
