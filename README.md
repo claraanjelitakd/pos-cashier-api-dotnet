@@ -13,7 +13,7 @@
 <img src="https://img.shields.io/badge/Docker_Compose-FCE4EC?style=flat-square&logo=docker&logoColor=B4235C" alt="Docker Compose" />
 <img src="https://img.shields.io/badge/Postman-43_requests_passing-EFE7FB?style=flat-square&logo=postman&logoColor=6B4BA1" alt="Postman: 43 requests" />
 
-[Quick start](#quick-start) · [API reference](docs/API.md) · [Postman collection](docs/postman/POS-API.postman_collection.json) · [Test report](#testing)
+[Quick start](#quick-start) · [Raw JSON examples](#request-and-response-examples) · [API reference](docs/API.md) · [Postman collection](docs/postman/POS-API.postman_collection.json) · [Test report](#testing)
 
 <br/>
 
@@ -203,25 +203,674 @@ All routes are under `/api/v1`. Full details, request bodies and real responses 
 | Sales | `GET /sale` · `GET /sale/{id}` · `POST /sale` · `PUT /sale` · `DELETE /sale/{id}` · `GET /sale/all` · `GET /sale/invoice/{id}` |
 | Sale items | `GET /saleitem` · `GET /saleitem/{id}` · `POST /saleitem` · `PUT /saleitem` · `DELETE /saleitem/{id}` |
 
-Example: `GET /api/v1/sale/invoice/1`
 
-```json
+## Request and response examples
+
+Raw HTTP requests and responses captured from a real run against SQL Server 2022 (only the JWT is shortened). Every endpoint with its full example is in [docs/API.md](docs/API.md).
+
+### Log in
+
+```http
+POST /api/v1/login HTTP/1.1
+Host: localhost:5235
+Content-Type: application/json
+
+{
+  "username": "kasir01",
+  "password": "Kasir#2025"
+}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6Imt..."
+}
+```
+
+### Create a product
+
+```http
+POST /api/v1/product HTTP/1.1
+Host: localhost:5235
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "productName": "Teh Botol 350ml",
+  "price": 5000,
+  "stock": 120,
+  "categoryID": 1,
+  "description": "Teh melati dalam botol"
+}
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json; charset=utf-8
+Location: /api/v1/product/1
+
+{
+  "productID": 1,
+  "productName": "Teh Botol 350ml",
+  "price": 5000,
+  "stock": 120,
+  "categoryID": 1,
+  "description": "Teh melati dalam botol",
+  "category": null
+}
+```
+
+### Get an invoice
+
+One call returns the sale, the customer and every line item with its product and category.
+
+```http
+GET /api/v1/sale/invoice/1 HTTP/1.1
+Host: localhost:5235
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
 {
   "saleID": 1,
   "saleDate": "2025-06-13T10:30:00",
-  "totalAmount": 41500.0,
+  "totalAmount": 41500.00,
   "customerId": 1,
-  "customer": { "customerID": 1, "name": "Budi Santoso", "phoneNumber": "081234567899", "email": "budi@example.com", "address": "Jl. Kaliurang Km 5, Yogyakarta" },
+  "customer": {
+    "customerID": 1,
+    "name": "Budi Santoso",
+    "phoneNumber": "081234567899",
+    "email": "budi@example.com",
+    "address": "Jl. Kaliurang Km 5, Yogyakarta"
+  },
   "saleItems": [
-    { "saleItemID": 1, "saleID": 1, "productID": 1, "quantity": 3, "price": 5500.0,
-      "product": { "productID": 1, "productName": "Teh Botol 350ml", "price": 5500.0, "stock": 110, "categoryID": 1,
-                   "description": "Teh melati dalam botol", "category": { "categoryID": 1, "categoryName": "Minuman" } } },
-    { "saleItemID": 2, "saleID": 1, "productID": 2, "quantity": 2, "price": 12500.0,
-      "product": { "productID": 2, "productName": "Keripik Kentang 68g", "price": 12500.0, "stock": 40, "categoryID": 2,
-                   "description": "Rasa original", "category": { "categoryID": 2, "categoryName": "Snack" } } }
+    {
+      "saleItemID": 1,
+      "saleID": 1,
+      "productID": 1,
+      "quantity": 3,
+      "price": 5500.00,
+      "product": {
+        "productID": 1,
+        "productName": "Teh Botol 350ml",
+        "price": 5500.00,
+        "stock": 110,
+        "categoryID": 1,
+        "description": "Teh melati dalam botol",
+        "category": {
+          "categoryID": 1,
+          "categoryName": "Minuman"
+        }
+      }
+    },
+    {
+      "saleItemID": 2,
+      "saleID": 1,
+      "productID": 2,
+      "quantity": 2,
+      "price": 12500.00,
+      "product": {
+        "productID": 2,
+        "productName": "Keripik Kentang 68g",
+        "price": 12500.00,
+        "stock": 40,
+        "categoryID": 2,
+        "description": "Rasa original",
+        "category": {
+          "categoryID": 2,
+          "categoryName": "Snack"
+        }
+      }
+    }
   ]
 }
 ```
+
+### Errors
+
+**No token**
+
+```http
+GET /api/v1/category HTTP/1.1
+Host: localhost:5235
+```
+
+```http
+HTTP/1.1 401 Unauthorized
+WWW-Authenticate: Bearer
+```
+
+**Wrong password**
+
+```http
+POST /api/v1/login HTTP/1.1
+Host: localhost:5235
+Content-Type: application/json
+
+{
+  "username": "kasir01",
+  "password": "salah"
+}
+```
+
+```http
+HTTP/1.1 401 Unauthorized
+```
+
+**Missing id**
+
+```http
+GET /api/v1/category/99 HTTP/1.1
+Host: localhost:5235
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+```http
+HTTP/1.1 404 Not Found
+Content-Type: application/json; charset=utf-8
+
+{
+  "message": "Category not found."
+}
+```
+
+### More examples
+
+<details>
+<summary><b>Auth and users</b></summary>
+
+**Register**
+
+```http
+POST /api/v1/register HTTP/1.1
+Host: localhost:5235
+Content-Type: application/json
+
+{
+  "username": "kasir01",
+  "password": "Kasir#2025",
+  "email": "kasir01@example.com"
+}
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json; charset=utf-8
+Location: /api/v1/register/kasir01
+
+{
+  "username": "kasir01",
+  "email": "kasir01@example.com"
+}
+```
+
+**Get a user**
+
+```http
+GET /api/v1/user/kasir01 HTTP/1.1
+Host: localhost:5235
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  "username": "kasir01",
+  "email": "kasir01@example.com"
+}
+```
+
+**Change email and password**
+
+```http
+PUT /api/v1/user HTTP/1.1
+Host: localhost:5235
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "username": "kasir01",
+  "password": "Kasir#2026",
+  "email": "kasir01@example.com"
+}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  "username": "kasir01",
+  "email": "kasir01@example.com"
+}
+```
+
+</details>
+
+<details>
+<summary><b>Categories</b></summary>
+
+**Create**
+
+```http
+POST /api/v1/category HTTP/1.1
+Host: localhost:5235
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "categoryName": "Minuman"
+}
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json; charset=utf-8
+Location: /api/v1/category/1
+
+{
+  "categoryID": 1,
+  "categoryName": "Minuman"
+}
+```
+
+**List**
+
+```http
+GET /api/v1/category HTTP/1.1
+Host: localhost:5235
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+[
+  {
+    "categoryID": 1,
+    "categoryName": "Minuman"
+  },
+  {
+    "categoryID": 2,
+    "categoryName": "Makanan Ringan"
+  }
+]
+```
+
+**Rename**
+
+```http
+PUT /api/v1/category HTTP/1.1
+Host: localhost:5235
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "categoryID": 2,
+  "categoryName": "Snack"
+}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  "categoryID": 2,
+  "categoryName": "Snack"
+}
+```
+
+**Delete**
+
+```http
+DELETE /api/v1/category/3 HTTP/1.1
+Host: localhost:5235
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+```http
+HTTP/1.1 204 No Content
+```
+
+</details>
+
+<details>
+<summary><b>Products</b></summary>
+
+**Get one (with category)**
+
+```http
+GET /api/v1/product/1 HTTP/1.1
+Host: localhost:5235
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  "productID": 1,
+  "productName": "Teh Botol 350ml",
+  "price": 5000.00,
+  "stock": 120,
+  "categoryID": 1,
+  "description": "Teh melati dalam botol",
+  "category": {
+    "categoryID": 1,
+    "categoryName": "Minuman"
+  }
+}
+```
+
+**Update**
+
+```http
+PUT /api/v1/product HTTP/1.1
+Host: localhost:5235
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "productID": 1,
+  "productName": "Teh Botol 350ml",
+  "price": 5500,
+  "stock": 110,
+  "categoryID": 1,
+  "description": "Teh melati dalam botol"
+}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  "productID": 1,
+  "productName": "Teh Botol 350ml",
+  "price": 5500,
+  "stock": 110,
+  "categoryID": 1,
+  "description": "Teh melati dalam botol",
+  "category": {
+    "categoryID": 1,
+    "categoryName": "Minuman"
+  }
+}
+```
+
+</details>
+
+<details>
+<summary><b>Customers</b></summary>
+
+**Create**
+
+```http
+POST /api/v1/customer HTTP/1.1
+Host: localhost:5235
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "name": "Budi Santoso",
+  "phoneNumber": "081234567890",
+  "email": "budi@example.com",
+  "address": "Jl. Kaliurang Km 5, Yogyakarta"
+}
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json; charset=utf-8
+Location: /api/v1/customer/1
+
+{
+  "customerID": 1,
+  "name": "Budi Santoso",
+  "phoneNumber": "081234567890",
+  "email": "budi@example.com",
+  "address": "Jl. Kaliurang Km 5, Yogyakarta"
+}
+```
+
+**Update**
+
+```http
+PUT /api/v1/customer HTTP/1.1
+Host: localhost:5235
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "customerID": 1,
+  "name": "Budi Santoso",
+  "phoneNumber": "081234567899",
+  "email": "budi@example.com",
+  "address": "Jl. Kaliurang Km 5, Yogyakarta"
+}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  "customerID": 1,
+  "name": "Budi Santoso",
+  "phoneNumber": "081234567899",
+  "email": "budi@example.com",
+  "address": "Jl. Kaliurang Km 5, Yogyakarta"
+}
+```
+
+</details>
+
+<details>
+<summary><b>Employees</b></summary>
+
+**Create**
+
+```http
+POST /api/v1/employee HTTP/1.1
+Host: localhost:5235
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "name": "Sari Wulandari",
+  "phoneNumber": "082233445566",
+  "email": "sari@example.com",
+  "position": "Kasir"
+}
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json; charset=utf-8
+Location: /api/v1/employee/Sari Wulandari
+
+{
+  "name": "Sari Wulandari",
+  "phoneNumber": "082233445566",
+  "email": "sari@example.com",
+  "position": "Kasir"
+}
+```
+
+**Update**
+
+```http
+PUT /api/v1/employee HTTP/1.1
+Host: localhost:5235
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "employeeID": 1,
+  "name": "Sari Wulandari",
+  "phoneNumber": "082233445566",
+  "email": "sari@example.com",
+  "position": "Supervisor"
+}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  "name": "Sari Wulandari",
+  "phoneNumber": "082233445566",
+  "email": "sari@example.com",
+  "position": "Supervisor"
+}
+```
+
+</details>
+
+<details>
+<summary><b>Sales and sale items</b></summary>
+
+**Create a sale**
+
+```http
+POST /api/v1/sale HTTP/1.1
+Host: localhost:5235
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "saleDate": "2025-06-13T10:30:00",
+  "totalAmount": 36000,
+  "customerId": 1
+}
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json; charset=utf-8
+Location: /api/v1/sale/1
+
+{
+  "saleID": 1,
+  "saleDate": "2025-06-13T10:30:00",
+  "totalAmount": 36000,
+  "customerId": 1
+}
+```
+
+**Add a line item**
+
+```http
+POST /api/v1/saleitem HTTP/1.1
+Host: localhost:5235
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "saleID": 1,
+  "productID": 1,
+  "quantity": 2,
+  "price": 5500
+}
+```
+
+```http
+HTTP/1.1 201 Created
+Content-Type: application/json; charset=utf-8
+Location: /api/v1/saleitem/1
+
+{
+  "saleItemID": 1,
+  "sale": null,
+  "product": null,
+  "price": 5500,
+  "quantity": 2
+}
+```
+
+**Change a line item**
+
+```http
+PUT /api/v1/saleitem HTTP/1.1
+Host: localhost:5235
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+Content-Type: application/json
+
+{
+  "saleItemID": 1,
+  "saleID": 1,
+  "productID": 1,
+  "quantity": 3,
+  "price": 5500
+}
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  "saleItemID": 1,
+  "sale": {
+    "saleID": 1,
+    "saleDate": "2025-06-13T10:30:00",
+    "totalAmount": 36000.00,
+    "customerId": 1
+  },
+  "product": {
+    "productID": 1,
+    "productName": "Teh Botol 350ml",
+    "price": 5500.00,
+    "stock": 110,
+    "categoryID": 1,
+    "description": "Teh melati dalam botol",
+    "category": null
+  },
+  "price": 5500,
+  "quantity": 3
+}
+```
+
+**Get a sale with its customer**
+
+```http
+GET /api/v1/sale/1 HTTP/1.1
+Host: localhost:5235
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9...
+```
+
+```http
+HTTP/1.1 200 OK
+Content-Type: application/json; charset=utf-8
+
+{
+  "saleID": 1,
+  "saleDate": "2025-06-13T10:30:00",
+  "totalAmount": 36000.00,
+  "customerId": 1,
+  "customer": {
+    "customerID": 1,
+    "name": "Budi Santoso",
+    "phoneNumber": "081234567899",
+    "email": "budi@example.com",
+    "address": "Jl. Kaliurang Km 5, Yogyakarta"
+  }
+}
+```
+
+</details>
 
 ## Testing
 
@@ -246,11 +895,12 @@ npx newman run docs/postman/POS-API.postman_collection.json
 - Implemented `ProductEF.GetProductById`, so `GET`, `PUT` and `DELETE /product/{id}` work.
 - `PUT /saleitem` now returns the updated sale item instead of failing on a wrong DTO mapping.
 - A missing id now answers `404` with a message instead of `500`.
+- User endpoints (`register`, `GET/PUT /user`) return only username and email. Password hashes never leave the API.
 - The JWT signing key is no longer committed: it is read from `Jwt__Key` (or `appsettings.Development.json` for local development), and the app refuses to start without one.
 
 ## Next steps
 
-- Switch password hashing to a salted algorithm (BCrypt or ASP.NET Core Identity's hasher) and stop returning password hashes from `GET /user`.
+- Switch password hashing to a salted algorithm (BCrypt or ASP.NET Core Identity's hasher).
 - Add Swagger UI or Scalar for interactive docs.
 - Add unit tests for the repositories.
 

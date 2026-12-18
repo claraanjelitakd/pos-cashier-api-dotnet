@@ -1,34 +1,214 @@
-<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="980" height="567" viewBox="0 0 980 567" role="img" aria-label="Demo: start the stack, log in, create a product and read an invoice">
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="1000" height="594" viewBox="0 0 1000 594" role="img" aria-label="Demo: real requests and raw JSON responses from the POS Cashier API">
 <style>
-text{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;opacity:0;white-space:pre}
-.t{opacity:1;font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif;font-size:13px}
-.l0{animation:k0 22.0s infinite}@keyframes k0{0%,2.73%{opacity:0;transform:translateY(4px)}4.23%,94%{opacity:1;transform:none}100%{opacity:0}}.l1{animation:k1 22.0s infinite}@keyframes k1{0%,6.82%{opacity:0;transform:translateY(4px)}8.32%,94%{opacity:1;transform:none}100%{opacity:0}}.l2{animation:k2 22.0s infinite}@keyframes k2{0%,8.41%{opacity:0;transform:translateY(4px)}9.91%,94%{opacity:1;transform:none}100%{opacity:0}}.l3{animation:k3 22.0s infinite}@keyframes k3{0%,10.00%{opacity:0;transform:translateY(4px)}11.50%,94%{opacity:1;transform:none}100%{opacity:0}}.l4{animation:k4 22.0s infinite}@keyframes k4{0%,11.59%{opacity:0;transform:translateY(4px)}13.09%,94%{opacity:1;transform:none}100%{opacity:0}}.l5{animation:k5 22.0s infinite}@keyframes k5{0%,12.27%{opacity:0;transform:translateY(4px)}13.77%,94%{opacity:1;transform:none}100%{opacity:0}}.l6{animation:k6 22.0s infinite}@keyframes k6{0%,16.36%{opacity:0;transform:translateY(4px)}17.86%,94%{opacity:1;transform:none}100%{opacity:0}}.l7{animation:k7 22.0s infinite}@keyframes k7{0%,17.95%{opacity:0;transform:translateY(4px)}19.45%,94%{opacity:1;transform:none}100%{opacity:0}}.l8{animation:k8 22.0s infinite}@keyframes k8{0%,19.55%{opacity:0;transform:translateY(4px)}21.05%,94%{opacity:1;transform:none}100%{opacity:0}}.l9{animation:k9 22.0s infinite}@keyframes k9{0%,23.64%{opacity:0;transform:translateY(4px)}25.14%,94%{opacity:1;transform:none}100%{opacity:0}}.l10{animation:k10 22.0s infinite}@keyframes k10{0%,25.23%{opacity:0;transform:translateY(4px)}26.73%,94%{opacity:1;transform:none}100%{opacity:0}}.l11{animation:k11 22.0s infinite}@keyframes k11{0%,25.91%{opacity:0;transform:translateY(4px)}27.41%,94%{opacity:1;transform:none}100%{opacity:0}}.l12{animation:k12 22.0s infinite}@keyframes k12{0%,30.00%{opacity:0;transform:translateY(4px)}31.50%,94%{opacity:1;transform:none}100%{opacity:0}}.l13{animation:k13 22.0s infinite}@keyframes k13{0%,31.59%{opacity:0;transform:translateY(4px)}33.09%,94%{opacity:1;transform:none}100%{opacity:0}}.l14{animation:k14 22.0s infinite}@keyframes k14{0%,33.18%{opacity:0;transform:translateY(4px)}34.68%,94%{opacity:1;transform:none}100%{opacity:0}}.l15{animation:k15 22.0s infinite}@keyframes k15{0%,34.77%{opacity:0;transform:translateY(4px)}36.27%,94%{opacity:1;transform:none}100%{opacity:0}}.l16{animation:k16 22.0s infinite}@keyframes k16{0%,38.86%{opacity:0;transform:translateY(4px)}40.36%,94%{opacity:1;transform:none}100%{opacity:0}}.l17{animation:k17 22.0s infinite}@keyframes k17{0%,40.45%{opacity:0;transform:translateY(4px)}41.95%,94%{opacity:1;transform:none}100%{opacity:0}}.l18{animation:k18 22.0s infinite}@keyframes k18{0%,42.05%{opacity:0;transform:translateY(4px)}43.55%,94%{opacity:1;transform:none}100%{opacity:0}}.l19{animation:k19 22.0s infinite}@keyframes k19{0%,43.64%{opacity:0;transform:translateY(4px)}45.14%,94%{opacity:1;transform:none}100%{opacity:0}}.l20{animation:k20 22.0s infinite}@keyframes k20{0%,45.23%{opacity:0;transform:translateY(4px)}46.73%,94%{opacity:1;transform:none}100%{opacity:0}}.l21{animation:k21 22.0s infinite}@keyframes k21{0%,45.91%{opacity:0;transform:translateY(4px)}47.41%,94%{opacity:1;transform:none}100%{opacity:0}}.l22{animation:k22 22.0s infinite}@keyframes k22{0%,50.00%{opacity:0;transform:translateY(4px)}51.50%,94%{opacity:1;transform:none}100%{opacity:0}}
-@media (prefers-reduced-motion: reduce){text{animation:none!important;opacity:1}}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;white-space:pre}
+.ui{font-family:-apple-system,Segoe UI,Helvetica,Arial,sans-serif}
+.s0{animation:k0 27.599999999999998s infinite}@keyframes k0{0%,16.07%{opacity:1}16.67%,99.2%{opacity:0}100%{opacity:1}}.s1{opacity:0;animation:k1 27.599999999999998s infinite}@keyframes k1{0%,16.67%{opacity:0}17.47%,32.73%{opacity:1}33.33%,100%{opacity:0}}.s2{opacity:0;animation:k2 27.599999999999998s infinite}@keyframes k2{0%,33.33%{opacity:0}34.13%,49.40%{opacity:1}50.00%,100%{opacity:0}}.s3{opacity:0;animation:k3 27.599999999999998s infinite}@keyframes k3{0%,50.00%{opacity:0}50.80%,66.07%{opacity:1}66.67%,100%{opacity:0}}.s4{opacity:0;animation:k4 27.599999999999998s infinite}@keyframes k4{0%,66.67%{opacity:0}67.47%,82.73%{opacity:1}83.33%,100%{opacity:0}}.s5{opacity:0;animation:k5 27.599999999999998s infinite}@keyframes k5{0%,83.33%{opacity:0}84.13%,99.40%{opacity:1}100.00%,100%{opacity:0}}
+@media (prefers-reduced-motion: reduce){g[class^="s"]{animation:none!important}}
 </style>
 <defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#FCE4EC"/><stop offset="1" stop-color="#EFE7FB"/></linearGradient></defs>
-<rect x="1" y="1" width="978" height="565" rx="14" fill="#FFFBFD" stroke="#F2C9D9"/>
-<rect x="1" y="1" width="978" height="36" rx="14" fill="url(#g)"/>
-<rect x="1" y="24" width="978" height="13" fill="url(#g)"/>
+<rect x="1" y="1" width="998" height="592" rx="14" fill="#FFF7FA" stroke="#F2C9D9"/>
+<path d="M1 15 a14 14 0 0 1 14 -14 H985 a14 14 0 0 1 14 14 V36 H1 Z" fill="url(#g)"/>
 <circle cx="24" cy="19" r="5.5" fill="#F48FB1"/><circle cx="42" cy="19" r="5.5" fill="#CE93D8"/><circle cx="60" cy="19" r="5.5" fill="#FFCCBC"/>
-<text class="t" x="490.0" y="23" text-anchor="middle" fill="#6B4BA1">pos-cashier-api  ·  real run against SQL Server</text>
-<text class="l0" x="28" y="79" fill="#3B2A4A"><tspan fill="#B4235C" font-weight="700">$ </tspan>docker compose up --build -d</text>
-<text class="l1" x="28" y="100" fill="#8A7A99">db       started   SQL Server 2022</text>
-<text class="l2" x="28" y="121" fill="#8A7A99">db-init  exited 0  Database ready.</text>
-<text class="l3" x="28" y="142" fill="#8A7A99">api      started   http://localhost:5235</text>
-<text class="l5" x="28" y="184" fill="#3B2A4A"><tspan fill="#B4235C" font-weight="700">$ </tspan>curl localhost:5235/api/v1/login -H &quot;Content-Type: application/json&quot; \</text>
-<text class="l6" x="28" y="205" fill="#3B2A4A">     -d &#x27;{&quot;username&quot;:&quot;kasir01&quot;,&quot;password&quot;:&quot;Kasir#2025&quot;}&#x27;</text>
-<text class="l7" x="28" y="226" fill="#B4235C">200  {&quot;token&quot;:&quot;eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ1bmlxdWVfbmFtZSI6Imthc2lyMDEi...&quot;}</text>
-<text class="l8" x="28" y="247" fill="#3B2A4A"><tspan fill="#B4235C" font-weight="700">$ </tspan>curl localhost:5235/api/v1/category</text>
-<text class="l9" x="28" y="268" fill="#C2410C">401  Unauthorized   (every endpoint except login/register needs the JWT)</text>
-<text class="l11" x="28" y="310" fill="#3B2A4A"><tspan fill="#B4235C" font-weight="700">$ </tspan>curl -H &quot;Authorization: Bearer $TOKEN&quot; localhost:5235/api/v1/product \</text>
-<text class="l12" x="28" y="331" fill="#3B2A4A">     -H &quot;Content-Type: application/json&quot; \</text>
-<text class="l13" x="28" y="352" fill="#3B2A4A">     -d &#x27;{&quot;productName&quot;:&quot;Teh Botol 350ml&quot;,&quot;price&quot;:5000,&quot;stock&quot;:120,&quot;categoryID&quot;:1}&#x27;</text>
-<text class="l14" x="28" y="373" fill="#B4235C">201  {&quot;productID&quot;:1,&quot;productName&quot;:&quot;Teh Botol 350ml&quot;,&quot;price&quot;:5000,&quot;stock&quot;:120,&quot;categoryID&quot;:1}</text>
-<text class="l15" x="28" y="394" fill="#3B2A4A"><tspan fill="#B4235C" font-weight="700">$ </tspan>curl -H &quot;Authorization: Bearer $TOKEN&quot; localhost:5235/api/v1/sale/invoice/1</text>
-<text class="l16" x="28" y="415" fill="#B4235C">200  Invoice #1 · 2025-06-13 10:30 · Budi Santoso</text>
-<text class="l17" x="28" y="436" fill="#5B4A6B">     Teh Botol 350ml       3 x  5.500   (Minuman)</text>
-<text class="l18" x="28" y="457" fill="#5B4A6B">     Keripik Kentang 68g   2 x 12.500   (Snack)</text>
-<text class="l19" x="28" y="478" fill="#5B4A6B">     totalAmount  41.500</text>
-<text class="l21" x="28" y="520" fill="#3B2A4A"><tspan fill="#B4235C" font-weight="700">$ </tspan>npx newman run docs/postman/POS-API.postman_collection.json</text>
-<text class="l22" x="28" y="541" fill="#B4235C">requests 43 / failed 0    assertions 45 / failed 0    avg response 8 ms</text>
+<text class="ui" x="500.0" y="23" text-anchor="middle" fill="#6B4BA1" font-size="13">POS Cashier API  ·  real requests and raw JSON responses (SQL Server 2022)</text>
+<g class="s0"><rect x="20" y="46" width="122" height="26" rx="13" fill="#FCE4EC" stroke="#F2C9D9"/></g>
+<text class="ui" x="32" y="63.5" font-size="11.5"><tspan fill="#B4532A" font-weight="700">POST</tspan><tspan fill="#3B2A4A" dx="6">Register</tspan></text>
+<g class="s1"><rect x="149.6" y="46" width="100" height="26" rx="13" fill="#FCE4EC" stroke="#F2C9D9"/></g>
+<text class="ui" x="161.6" y="63.5" font-size="11.5"><tspan fill="#B4532A" font-weight="700">POST</tspan><tspan fill="#3B2A4A" dx="6">Login</tspan></text>
+<g class="s2"><rect x="257.6" y="46" width="122" height="26" rx="13" fill="#FCE4EC" stroke="#F2C9D9"/></g>
+<text class="ui" x="269.6" y="63.5" font-size="11.5"><tspan fill="#2E7D5B" font-weight="700">GET</tspan><tspan fill="#3B2A4A" dx="6">No token</tspan></text>
+<g class="s3"><rect x="387.20000000000005" y="46" width="165" height="26" rx="13" fill="#FCE4EC" stroke="#F2C9D9"/></g>
+<text class="ui" x="399.20000000000005" y="63.5" font-size="11.5"><tspan fill="#B4532A" font-weight="700">POST</tspan><tspan fill="#3B2A4A" dx="6">Create product</tspan></text>
+<g class="s4"><rect x="560.0" y="46" width="122" height="26" rx="13" fill="#FCE4EC" stroke="#F2C9D9"/></g>
+<text class="ui" x="572.0" y="63.5" font-size="11.5"><tspan fill="#2E7D5B" font-weight="700">GET</tspan><tspan fill="#3B2A4A" dx="6">Get sale</tspan></text>
+<g class="s5"><rect x="689.6" y="46" width="129" height="26" rx="13" fill="#FCE4EC" stroke="#F2C9D9"/></g>
+<text class="ui" x="701.6" y="63.5" font-size="11.5"><tspan fill="#2E7D5B" font-weight="700">GET</tspan><tspan fill="#3B2A4A" dx="6">Not found</tspan></text>
+<g class="s0">
+<rect x="20" y="98" width="960" height="34" rx="8" fill="#FFFFFF" stroke="#F2C9D9"/>
+<rect x="20" y="98" width="70" height="34" rx="8" fill="#B4532A"/><rect x="80" y="98" width="10" height="34" fill="#B4532A"/>
+<text class="ui" x="55" y="119.5" text-anchor="middle" fill="#fff" font-weight="700" font-size="12">POST</text>
+<text class="mono" x="102" y="119.5" fill="#3B2A4A"><tspan fill="#8A7A99">http://localhost:5235</tspan>/api/v1/register</text>
+<rect x="20" y="144" width="372" height="434" rx="10" fill="#FFFFFF" stroke="#F2C9D9"/>
+<text class="ui" x="34" y="166" fill="#6B4BA1" font-weight="700" font-size="12">REQUEST</text>
+<text class="ui" x="34" y="190" fill="#8A7A99" font-size="11">Headers</text>
+<text class="mono" x="34" y="208"><tspan fill="#6B4BA1">Content-Type</tspan><tspan fill="#5B4A6B">: application/json</tspan></text>
+<text class="ui" x="34" y="236" fill="#8A7A99" font-size="11">Body · raw JSON</text>
+<text class="mono" x="34" y="254"><tspan fill="#8A7A99">{</tspan></text>
+<text class="mono" x="34" y="270">  <tspan fill="#6B4BA1">&quot;username&quot;</tspan>: <tspan fill="#B4235C">&quot;kasir01&quot;</tspan><tspan fill="#8A7A99">,</tspan></text>
+<text class="mono" x="34" y="286">  <tspan fill="#6B4BA1">&quot;password&quot;</tspan>: <tspan fill="#B4235C">&quot;Kasir#2025&quot;</tspan><tspan fill="#8A7A99">,</tspan></text>
+<text class="mono" x="34" y="302">  <tspan fill="#6B4BA1">&quot;email&quot;</tspan>: <tspan fill="#B4235C">&quot;kasir01@example.com&quot;</tspan></text>
+<text class="mono" x="34" y="318"><tspan fill="#8A7A99">}</tspan></text>
+<text class="ui" x="34" y="354" fill="#8A7A99" font-size="11">Tests · Newman run</text>
+<text class="mono" x="34" y="372"><tspan fill="#2E7D5B" font-weight="700">PASS</tspan><tspan fill="#5B4A6B">  Status is 201</tspan></text>
+<text class="ui" x="34" y="408" fill="#8A7A99" font-size="11">cURL</text>
+<text class="mono" x="34" y="426" fill="#3B2A4A">curl -X POST localhost:5235/api/v1/register \</text>
+<text class="mono" x="34" y="442" fill="#3B2A4A">  -H &quot;Content-Type: application/json&quot; \</text>
+<text class="mono" x="34" y="458" fill="#3B2A4A">  -d @body.json</text>
+<rect x="408" y="144" width="572" height="434" rx="10" fill="#FFFBFD" stroke="#F2C9D9"/>
+<text class="ui" x="422" y="166" fill="#6B4BA1" font-weight="700" font-size="12">RESPONSE</text>
+<rect x="871" y="152" width="95" height="22" rx="11" fill="#E3F2EA"/>
+<text class="ui" x="918.5" y="167" text-anchor="middle" fill="#2E7D5B" font-weight="700" font-size="11.5">201 Created</text>
+<text class="mono" x="422" y="190"><tspan fill="#6B4BA1">Content-Type</tspan><tspan fill="#5B4A6B">: application/json; charset=utf-8</tspan></text>
+<text class="mono" x="422" y="206"><tspan fill="#6B4BA1">Location</tspan><tspan fill="#5B4A6B">: /api/v1/register/kasir01</tspan></text>
+<text class="mono" x="422" y="232"><tspan fill="#8A7A99">{</tspan></text>
+<text class="mono" x="422" y="248">  <tspan fill="#6B4BA1">&quot;username&quot;</tspan>: <tspan fill="#B4235C">&quot;kasir01&quot;</tspan><tspan fill="#8A7A99">,</tspan></text>
+<text class="mono" x="422" y="264">  <tspan fill="#6B4BA1">&quot;email&quot;</tspan>: <tspan fill="#B4235C">&quot;kasir01@example.com&quot;</tspan></text>
+<text class="mono" x="422" y="280"><tspan fill="#8A7A99">}</tspan></text>
+</g>
+<g class="s1">
+<rect x="20" y="98" width="960" height="34" rx="8" fill="#FFFFFF" stroke="#F2C9D9"/>
+<rect x="20" y="98" width="70" height="34" rx="8" fill="#B4532A"/><rect x="80" y="98" width="10" height="34" fill="#B4532A"/>
+<text class="ui" x="55" y="119.5" text-anchor="middle" fill="#fff" font-weight="700" font-size="12">POST</text>
+<text class="mono" x="102" y="119.5" fill="#3B2A4A"><tspan fill="#8A7A99">http://localhost:5235</tspan>/api/v1/login</text>
+<rect x="20" y="144" width="372" height="434" rx="10" fill="#FFFFFF" stroke="#F2C9D9"/>
+<text class="ui" x="34" y="166" fill="#6B4BA1" font-weight="700" font-size="12">REQUEST</text>
+<text class="ui" x="34" y="190" fill="#8A7A99" font-size="11">Headers</text>
+<text class="mono" x="34" y="208"><tspan fill="#6B4BA1">Content-Type</tspan><tspan fill="#5B4A6B">: application/json</tspan></text>
+<text class="ui" x="34" y="236" fill="#8A7A99" font-size="11">Body · raw JSON</text>
+<text class="mono" x="34" y="254"><tspan fill="#8A7A99">{</tspan></text>
+<text class="mono" x="34" y="270">  <tspan fill="#6B4BA1">&quot;username&quot;</tspan>: <tspan fill="#B4235C">&quot;kasir01&quot;</tspan><tspan fill="#8A7A99">,</tspan></text>
+<text class="mono" x="34" y="286">  <tspan fill="#6B4BA1">&quot;password&quot;</tspan>: <tspan fill="#B4235C">&quot;Kasir#2025&quot;</tspan></text>
+<text class="mono" x="34" y="302"><tspan fill="#8A7A99">}</tspan></text>
+<text class="ui" x="34" y="338" fill="#8A7A99" font-size="11">Tests · Newman run</text>
+<text class="mono" x="34" y="356"><tspan fill="#2E7D5B" font-weight="700">PASS</tspan><tspan fill="#5B4A6B">  Status is 200</tspan></text>
+<text class="mono" x="34" y="372"><tspan fill="#2E7D5B" font-weight="700">PASS</tspan><tspan fill="#5B4A6B">  Response has a token</tspan></text>
+<text class="mono" x="34" y="388"><tspan fill="#2E7D5B" font-weight="700">PASS</tspan><tspan fill="#5B4A6B">  Token saved to {{token}}</tspan></text>
+<text class="ui" x="34" y="424" fill="#8A7A99" font-size="11">cURL</text>
+<text class="mono" x="34" y="442" fill="#3B2A4A">curl -X POST localhost:5235/api/v1/login \</text>
+<text class="mono" x="34" y="458" fill="#3B2A4A">  -H &quot;Content-Type: application/json&quot; \</text>
+<text class="mono" x="34" y="474" fill="#3B2A4A">  -d @body.json</text>
+<rect x="408" y="144" width="572" height="434" rx="10" fill="#FFFBFD" stroke="#F2C9D9"/>
+<text class="ui" x="422" y="166" fill="#6B4BA1" font-weight="700" font-size="12">RESPONSE</text>
+<rect x="906" y="152" width="60" height="22" rx="11" fill="#E3F2EA"/>
+<text class="ui" x="936.0" y="167" text-anchor="middle" fill="#2E7D5B" font-weight="700" font-size="11.5">200 OK</text>
+<text class="mono" x="422" y="190"><tspan fill="#6B4BA1">Content-Type</tspan><tspan fill="#5B4A6B">: application/json; charset=utf-8</tspan></text>
+<text class="mono" x="422" y="216"><tspan fill="#8A7A99">{</tspan></text>
+<text class="mono" x="422" y="232">  <tspan fill="#6B4BA1">&quot;token&quot;</tspan>: <tspan fill="#B4235C">&quot;eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9…dlN6h99Ff0&quot;</tspan></text>
+<text class="mono" x="422" y="248"><tspan fill="#8A7A99">}</tspan></text>
+</g>
+<g class="s2">
+<rect x="20" y="98" width="960" height="34" rx="8" fill="#FFFFFF" stroke="#F2C9D9"/>
+<rect x="20" y="98" width="70" height="34" rx="8" fill="#2E7D5B"/><rect x="80" y="98" width="10" height="34" fill="#2E7D5B"/>
+<text class="ui" x="55" y="119.5" text-anchor="middle" fill="#fff" font-weight="700" font-size="12">GET</text>
+<text class="mono" x="102" y="119.5" fill="#3B2A4A"><tspan fill="#8A7A99">http://localhost:5235</tspan>/api/v1/category</text>
+<rect x="20" y="144" width="372" height="434" rx="10" fill="#FFFFFF" stroke="#F2C9D9"/>
+<text class="ui" x="34" y="166" fill="#6B4BA1" font-weight="700" font-size="12">REQUEST</text>
+<text class="ui" x="34" y="190" fill="#8A7A99" font-size="11">Headers</text>
+<text class="mono" x="34" y="208"><tspan fill="#6B4BA1">Authorization</tspan><tspan fill="#5B4A6B">: (none)</tspan></text>
+<text class="ui" x="34" y="236" fill="#8A7A99" font-size="11">Body · raw JSON</text>
+<text class="mono" x="34" y="254" fill="#8A7A99">(no body)</text>
+<text class="ui" x="34" y="274" fill="#8A7A99" font-size="11">Tests · Newman run</text>
+<text class="mono" x="34" y="292"><tspan fill="#2E7D5B" font-weight="700">PASS</tspan><tspan fill="#5B4A6B">  Status is 401</tspan></text>
+<text class="ui" x="34" y="328" fill="#8A7A99" font-size="11">cURL</text>
+<text class="mono" x="34" y="346" fill="#3B2A4A">curl -X GET localhost:5235/api/v1/category</text>
+<text class="ui" x="34" y="558" fill="#8A7A99" font-size="11.5">Every endpoint except register/login needs a JWT.</text>
+<rect x="408" y="144" width="572" height="434" rx="10" fill="#FFFBFD" stroke="#F2C9D9"/>
+<text class="ui" x="422" y="166" fill="#6B4BA1" font-weight="700" font-size="12">RESPONSE</text>
+<rect x="836" y="152" width="130" height="22" rx="11" fill="#FFEDE6"/>
+<text class="ui" x="901.0" y="167" text-anchor="middle" fill="#C2410C" font-weight="700" font-size="11.5">401 Unauthorized</text>
+<text class="mono" x="422" y="190"><tspan fill="#6B4BA1">WWW-Authenticate</tspan><tspan fill="#5B4A6B">: Bearer</tspan></text>
+<text class="mono" x="422" y="216" fill="#8A7A99">(empty body)</text>
+</g>
+<g class="s3">
+<rect x="20" y="98" width="960" height="34" rx="8" fill="#FFFFFF" stroke="#F2C9D9"/>
+<rect x="20" y="98" width="70" height="34" rx="8" fill="#B4532A"/><rect x="80" y="98" width="10" height="34" fill="#B4532A"/>
+<text class="ui" x="55" y="119.5" text-anchor="middle" fill="#fff" font-weight="700" font-size="12">POST</text>
+<text class="mono" x="102" y="119.5" fill="#3B2A4A"><tspan fill="#8A7A99">http://localhost:5235</tspan>/api/v1/product</text>
+<rect x="20" y="144" width="372" height="434" rx="10" fill="#FFFFFF" stroke="#F2C9D9"/>
+<text class="ui" x="34" y="166" fill="#6B4BA1" font-weight="700" font-size="12">REQUEST</text>
+<text class="ui" x="34" y="190" fill="#8A7A99" font-size="11">Headers</text>
+<text class="mono" x="34" y="208"><tspan fill="#6B4BA1">Authorization</tspan><tspan fill="#5B4A6B">: Bearer eyJhbGciOiJIUzI1NiIs…</tspan></text>
+<text class="mono" x="34" y="224"><tspan fill="#6B4BA1">Content-Type</tspan><tspan fill="#5B4A6B">: application/json</tspan></text>
+<text class="ui" x="34" y="252" fill="#8A7A99" font-size="11">Body · raw JSON</text>
+<text class="mono" x="34" y="270"><tspan fill="#8A7A99">{</tspan></text>
+<text class="mono" x="34" y="286">  <tspan fill="#6B4BA1">&quot;productName&quot;</tspan>: <tspan fill="#B4235C">&quot;Teh Botol 350ml&quot;</tspan><tspan fill="#8A7A99">,</tspan></text>
+<text class="mono" x="34" y="302">  <tspan fill="#6B4BA1">&quot;price&quot;</tspan>: <tspan fill="#B4532A">5000</tspan><tspan fill="#8A7A99">,</tspan></text>
+<text class="mono" x="34" y="318">  <tspan fill="#6B4BA1">&quot;stock&quot;</tspan>: <tspan fill="#B4532A">120</tspan><tspan fill="#8A7A99">,</tspan></text>
+<text class="mono" x="34" y="334">  <tspan fill="#6B4BA1">&quot;categoryID&quot;</tspan>: <tspan fill="#B4532A">1</tspan><tspan fill="#8A7A99">,</tspan></text>
+<text class="mono" x="34" y="350">  <tspan fill="#6B4BA1">&quot;description&quot;</tspan>: <tspan fill="#B4235C">&quot;Teh melati dalam botol&quot;</tspan></text>
+<text class="mono" x="34" y="366"><tspan fill="#8A7A99">}</tspan></text>
+<text class="ui" x="34" y="402" fill="#8A7A99" font-size="11">Tests · Newman run</text>
+<text class="mono" x="34" y="420"><tspan fill="#2E7D5B" font-weight="700">PASS</tspan><tspan fill="#5B4A6B">  Status is 201</tspan></text>
+<text class="mono" x="34" y="436"><tspan fill="#2E7D5B" font-weight="700">PASS</tspan><tspan fill="#5B4A6B">  productId saved to {{productId}}</tspan></text>
+<text class="ui" x="34" y="472" fill="#8A7A99" font-size="11">cURL</text>
+<text class="mono" x="34" y="490" fill="#3B2A4A">curl -X POST localhost:5235/api/v1/product \</text>
+<text class="mono" x="34" y="506" fill="#3B2A4A">  -H &quot;Authorization: Bearer $TOKEN&quot; \</text>
+<text class="mono" x="34" y="522" fill="#3B2A4A">  -H &quot;Content-Type: application/json&quot; \</text>
+<text class="mono" x="34" y="538" fill="#3B2A4A">  -d @body.json</text>
+<rect x="408" y="144" width="572" height="434" rx="10" fill="#FFFBFD" stroke="#F2C9D9"/>
+<text class="ui" x="422" y="166" fill="#6B4BA1" font-weight="700" font-size="12">RESPONSE</text>
+<rect x="871" y="152" width="95" height="22" rx="11" fill="#E3F2EA"/>
+<text class="ui" x="918.5" y="167" text-anchor="middle" fill="#2E7D5B" font-weight="700" font-size="11.5">201 Created</text>
+<text class="mono" x="422" y="190"><tspan fill="#6B4BA1">Content-Type</tspan><tspan fill="#5B4A6B">: application/json; charset=utf-8</tspan></text>
+<text class="mono" x="422" y="206"><tspan fill="#6B4BA1">Location</tspan><tspan fill="#5B4A6B">: /api/v1/product/1</tspan></text>
+<text class="mono" x="422" y="232"><tspan fill="#8A7A99">{</tspan></text>
+<text class="mono" x="422" y="248">  <tspan fill="#6B4BA1">&quot;productID&quot;</tspan>: <tspan fill="#B4532A">1</tspan><tspan fill="#8A7A99">,</tspan></text>
+<text class="mono" x="422" y="264">  <tspan fill="#6B4BA1">&quot;productName&quot;</tspan>: <tspan fill="#B4235C">&quot;Teh Botol 350ml&quot;</tspan><tspan fill="#8A7A99">,</tspan></text>
+<text class="mono" x="422" y="280">  <tspan fill="#6B4BA1">&quot;price&quot;</tspan>: <tspan fill="#B4532A">5000</tspan><tspan fill="#8A7A99">,</tspan></text>
+<text class="mono" x="422" y="296">  <tspan fill="#6B4BA1">&quot;stock&quot;</tspan>: <tspan fill="#B4532A">120</tspan><tspan fill="#8A7A99">,</tspan></text>
+<text class="mono" x="422" y="312">  <tspan fill="#6B4BA1">&quot;categoryID&quot;</tspan>: <tspan fill="#B4532A">1</tspan><tspan fill="#8A7A99">,</tspan></text>
+<text class="mono" x="422" y="328">  <tspan fill="#6B4BA1">&quot;description&quot;</tspan>: <tspan fill="#B4235C">&quot;Teh melati dalam botol&quot;</tspan><tspan fill="#8A7A99">,</tspan></text>
+<text class="mono" x="422" y="344">  <tspan fill="#6B4BA1">&quot;category&quot;</tspan>: <tspan fill="#8A7A99">null</tspan></text>
+<text class="mono" x="422" y="360"><tspan fill="#8A7A99">}</tspan></text>
+</g>
+<g class="s4">
+<rect x="20" y="98" width="960" height="34" rx="8" fill="#FFFFFF" stroke="#F2C9D9"/>
+<rect x="20" y="98" width="70" height="34" rx="8" fill="#2E7D5B"/><rect x="80" y="98" width="10" height="34" fill="#2E7D5B"/>
+<text class="ui" x="55" y="119.5" text-anchor="middle" fill="#fff" font-weight="700" font-size="12">GET</text>
+<text class="mono" x="102" y="119.5" fill="#3B2A4A"><tspan fill="#8A7A99">http://localhost:5235</tspan>/api/v1/sale/1</text>
+<rect x="20" y="144" width="372" height="434" rx="10" fill="#FFFFFF" stroke="#F2C9D9"/>
+<text class="ui" x="34" y="166" fill="#6B4BA1" font-weight="700" font-size="12">REQUEST</text>
+<text class="ui" x="34" y="190" fill="#8A7A99" font-size="11">Headers</text>
+<text class="mono" x="34" y="208"><tspan fill="#6B4BA1">Authorization</tspan><tspan fill="#5B4A6B">: Bearer eyJhbGciOiJIUzI1NiIs…</tspan></text>
+<text class="ui" x="34" y="236" fill="#8A7A99" font-size="11">Body · raw JSON</text>
+<text class="mono" x="34" y="254" fill="#8A7A99">(no body)</text>
+<text class="ui" x="34" y="274" fill="#8A7A99" font-size="11">Tests · Newman run</text>
+<text class="mono" x="34" y="292"><tspan fill="#2E7D5B" font-weight="700">PASS</tspan><tspan fill="#5B4A6B">  Status is 200</tspan></text>
+<text class="ui" x="34" y="328" fill="#8A7A99" font-size="11">cURL</text>
+<text class="mono" x="34" y="346" fill="#3B2A4A">curl -X GET localhost:5235/api/v1/sale/1 \</text>
+<text class="mono" x="34" y="362" fill="#3B2A4A">  -H &quot;Authorization: Bearer $TOKEN&quot;</text>
+<rect x="408" y="144" width="572" height="434" rx="10" fill="#FFFBFD" stroke="#F2C9D9"/>
+<text class="ui" x="422" y="166" fill="#6B4BA1" font-weight="700" font-size="12">RESPONSE</text>
+<rect x="906" y="152" width="60" height="22" rx="11" fill="#E3F2EA"/>
+<text class="ui" x="936.0" y="167" text-anchor="middle" fill="#2E7D5B" font-weight="700" font-size="11.5">200 OK</text>
+<text class="mono" x="422" y="190"><tspan fill="#6B4BA1">Content-Type</tspan><tspan fill="#5B4A6B">: application/json; charset=utf-8</tspan></text>
+<text class="mono" x="422" y="216"><tspan fill="#8A7A99">{</tspan></text>
+<text class="mono" x="422" y="232">  <tspan fill="#6B4BA1">&quot;saleID&quot;</tspan>: <tspan fill="#B4532A">1</tspan><tspan fill="#8A7A99">,</tspan></text>
+<text class="mono" x="422" y="248">  <tspan fill="#6B4BA1">&quot;saleDate&quot;</tspan>: <tspan fill="#B4235C">&quot;2025-06-13T10:30:00&quot;</tspan><tspan fill="#8A7A99">,</tspan></text>
+<text class="mono" x="422" y="264">  <tspan fill="#6B4BA1">&quot;totalAmount&quot;</tspan>: <tspan fill="#B4532A">36000.00</tspan><tspan fill="#8A7A99">,</tspan></text>
+<text class="mono" x="422" y="280">  <tspan fill="#6B4BA1">&quot;customerId&quot;</tspan>: <tspan fill="#B4532A">1</tspan><tspan fill="#8A7A99">,</tspan></text>
+<text class="mono" x="422" y="296">  <tspan fill="#6B4BA1">&quot;customer&quot;</tspan>: <tspan fill="#8A7A99">{</tspan></text>
+<text class="mono" x="422" y="312">    <tspan fill="#6B4BA1">&quot;customerID&quot;</tspan>: <tspan fill="#B4532A">1</tspan><tspan fill="#8A7A99">,</tspan></text>
+<text class="mono" x="422" y="328">    <tspan fill="#6B4BA1">&quot;name&quot;</tspan>: <tspan fill="#B4235C">&quot;Budi Santoso&quot;</tspan><tspan fill="#8A7A99">,</tspan></text>
+<text class="mono" x="422" y="344">    <tspan fill="#6B4BA1">&quot;phoneNumber&quot;</tspan>: <tspan fill="#B4235C">&quot;081234567899&quot;</tspan><tspan fill="#8A7A99">,</tspan></text>
+<text class="mono" x="422" y="360">    <tspan fill="#6B4BA1">&quot;email&quot;</tspan>: <tspan fill="#B4235C">&quot;budi@example.com&quot;</tspan><tspan fill="#8A7A99">,</tspan></text>
+<text class="mono" x="422" y="376">    <tspan fill="#6B4BA1">&quot;address&quot;</tspan>: <tspan fill="#B4235C">&quot;Jl. Kaliurang Km 5, Yogyakarta&quot;</tspan></text>
+<text class="mono" x="422" y="392">  <tspan fill="#8A7A99">}</tspan></text>
+<text class="mono" x="422" y="408"><tspan fill="#8A7A99">}</tspan></text>
+</g>
+<g class="s5">
+<rect x="20" y="98" width="960" height="34" rx="8" fill="#FFFFFF" stroke="#F2C9D9"/>
+<rect x="20" y="98" width="70" height="34" rx="8" fill="#2E7D5B"/><rect x="80" y="98" width="10" height="34" fill="#2E7D5B"/>
+<text class="ui" x="55" y="119.5" text-anchor="middle" fill="#fff" font-weight="700" font-size="12">GET</text>
+<text class="mono" x="102" y="119.5" fill="#3B2A4A"><tspan fill="#8A7A99">http://localhost:5235</tspan>/api/v1/category/99</text>
+<rect x="20" y="144" width="372" height="434" rx="10" fill="#FFFFFF" stroke="#F2C9D9"/>
+<text class="ui" x="34" y="166" fill="#6B4BA1" font-weight="700" font-size="12">REQUEST</text>
+<text class="ui" x="34" y="190" fill="#8A7A99" font-size="11">Headers</text>
+<text class="mono" x="34" y="208"><tspan fill="#6B4BA1">Authorization</tspan><tspan fill="#5B4A6B">: Bearer eyJhbGciOiJIUzI1NiIs…</tspan></text>
+<text class="ui" x="34" y="236" fill="#8A7A99" font-size="11">Body · raw JSON</text>
+<text class="mono" x="34" y="254" fill="#8A7A99">(no body)</text>
+<text class="ui" x="34" y="274" fill="#8A7A99" font-size="11">Tests · Newman run</text>
+<text class="mono" x="34" y="292"><tspan fill="#2E7D5B" font-weight="700">PASS</tspan><tspan fill="#5B4A6B">  Status is 404</tspan></text>
+<text class="mono" x="34" y="308"><tspan fill="#2E7D5B" font-weight="700">PASS</tspan><tspan fill="#5B4A6B">  Has message</tspan></text>
+<text class="ui" x="34" y="344" fill="#8A7A99" font-size="11">cURL</text>
+<text class="mono" x="34" y="362" fill="#3B2A4A">curl -X GET localhost:5235/api/v1/category/99 \</text>
+<text class="mono" x="34" y="378" fill="#3B2A4A">  -H &quot;Authorization: Bearer $TOKEN&quot;</text>
+<rect x="408" y="144" width="572" height="434" rx="10" fill="#FFFBFD" stroke="#F2C9D9"/>
+<text class="ui" x="422" y="166" fill="#6B4BA1" font-weight="700" font-size="12">RESPONSE</text>
+<rect x="857" y="152" width="109" height="22" rx="11" fill="#FFEDE6"/>
+<text class="ui" x="911.5" y="167" text-anchor="middle" fill="#C2410C" font-weight="700" font-size="11.5">404 Not Found</text>
+<text class="mono" x="422" y="190"><tspan fill="#6B4BA1">Content-Type</tspan><tspan fill="#5B4A6B">: application/json; charset=utf-8</tspan></text>
+<text class="mono" x="422" y="216"><tspan fill="#8A7A99">{</tspan></text>
+<text class="mono" x="422" y="232">  <tspan fill="#6B4BA1">&quot;message&quot;</tspan>: <tspan fill="#B4235C">&quot;Category not found.&quot;</tspan></text>
+<text class="mono" x="422" y="248"><tspan fill="#8A7A99">}</tspan></text>
+</g>
 </svg>

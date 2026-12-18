@@ -37,6 +37,7 @@ namespace UAS_POS_CLARA.DTO
             CreateMap<Models.Employee, AddEmployeeDTO>().ReverseMap();
             CreateMap<Models.AspUser, AspUserDTO>()
                 .ReverseMap();
+            CreateMap<Models.AspUser, UserResponseDTO>();
             CreateMap<Models.AspUser, LoginDTO>()
                 .ReverseMap();
             CreateMap<Models.AspUser, ResetDTO>().ReverseMap();

@@ -611,7 +611,7 @@ app.MapPost("api/v1/register", (IAspUser aspuserData, AspUserDTO userdto, IMappe
     {
         var user = mapper.Map<AspUser>(userdto);
         var newUser = aspuserData.RegisterUser(user);
-        var userDTO = mapper.Map<AspUserDTO>(newUser);
+        var userDTO = mapper.Map<UserResponseDTO>(newUser);
         return Results.Created($"/api/v1/register/{userDTO.Username}", userDTO);
     }
     catch (KeyNotFoundException ex)
@@ -626,7 +626,7 @@ app.MapPost("api/v1/register", (IAspUser aspuserData, AspUserDTO userdto, IMappe
 app.MapGet("api/v1/user", (IAspUser aspuserData, IMapper mapper) =>
 {
     var users = aspuserData.GetAllUsers();
-    var userDTOs = mapper.Map<List<AspUserDTO>>(users);
+    var userDTOs = mapper.Map<List<UserResponseDTO>>(users);
     return Results.Ok(userDTOs);
 }).RequireAuthorization();
 //Get User by Username
@@ -639,7 +639,7 @@ app.MapGet("api/v1/user/{username}", (string username, IAspUser aspuserData, IMa
         {
             return Results.NotFound();
         }
-        var userDTO = mapper.Map<AspUserDTO>(user);
+        var userDTO = mapper.Map<UserResponseDTO>(user);
         return Results.Ok(userDTO);
     }
     catch (KeyNotFoundException ex)
@@ -661,7 +661,7 @@ app.MapPut("api/v1/user", (IAspUser aspuserData, AspUser aspUser, IMapper mapper
     existingUser.Email = aspUser.Email;
     existingUser.Password = aspUser.Password;
     var updatedUser = aspuserData.UpdateUser(existingUser);
-    var userDTO = mapper.Map<AspUserDTO>(updatedUser);
+    var userDTO = mapper.Map<UserResponseDTO>(updatedUser);
     return Results.Ok(userDTO);
 }).RequireAuthorization();
 //Delete User
